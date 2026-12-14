@@ -1,0 +1,19 @@
+% Written by fp4_validation.m - do not edit by hand
+\begin{table}[hbt!]
+\caption{\label{tab:validation} Nonlinear validation: eigenvalue prediction / linear response / nonlinear response}
+\centering
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & Short period & \multicolumn{2}{c}{Dutch roll} & Roll \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(lr){5-5}
+ID & $q$ RMSE [deg/s] (\% of peak) & $\omega_n$ [rad/s] & $\zeta$ & $\tau_R$ [s] \\
+\midrule
+FC2 & 0.003 (0.5) & 3.75 / 3.75 / 3.72 & 0.126 / 0.124 / 0.124 & 0.241 / 0.320 / 0.326 \\
+FC4 & 0.000 (0.1) & 2.19 / 2.19 / 2.19 & 0.140 / 0.154 / 0.154 & 1.067 / 0.585 / 0.601 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Inputs: 0.2$^\circ$ stabilator doublet, 2.0$^\circ$ rudder doublet, -0.5$^\circ$ aileron pulse. The linear model includes the surface actuators. $\omega_n$, $\zeta$ and $\tau_R$ of the responses: log decrement of $\beta$ and time to 63.2\% of $p$, applied to both responses.}
+\end{table}

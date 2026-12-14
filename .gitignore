@@ -5,3 +5,6 @@ slprj/
 *.slx.original
 *.autosave
 *.slx.r20*
+
+# Standards PDFs (large, publicly available; see reference/standards/README.md)
+reference/standards/*.pdf

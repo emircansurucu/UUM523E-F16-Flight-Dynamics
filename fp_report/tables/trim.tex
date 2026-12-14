@@ -1,0 +1,23 @@
+% Written by fp4_trim_lin.m - do not edit by hand
+\begin{table}[hbt!]
+\caption{\label{tab:trim} Flight conditions, trim solutions and trim checks ($x_{cg}=0.25\bar c$, clean, wings level, $\gamma=0$)}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccccc}
+\toprule
+ID & $h$ [ft] & $M$ & $V_T$ [m/s] & $\bar q$ [kPa] & $\alpha$ [deg] & $\delta_T$ [\%] & $\delta_h$ [deg] & $\delta_{lef}$ [deg] & $|\dot V_T|$ [m/s$^2$] & $r_\omega$ & $|\Delta\alpha|_{10\,\mathrm{s}}$ [deg] \\
+\midrule
+FC1 & 5\,000 & 0.35 & 117.0 & 7.23 & 6.20 & 15.5 & -5.01 & 9.23 & $1.7\times10^{-9}$ & $5.7\times10^{-8}$ & $1.0\times10^{-6}$ \\
+FC2 & 5\,000 & 0.60 & 200.6 & 21.26 & 1.12 & 24.6 & -2.05 & 0.72 & $4.5\times10^{-8}$ & $1.7\times10^{-7}$ & $2.4\times10^{-6}$ \\
+FC3 & 5\,000 & 0.80 & 267.5 & 37.79 & 0.01 & 42.9 & -1.59 & 0.00$^a$ & $6.9\times10^{-8}$ & $2.6\times10^{-7}$ & $3.0\times10^{-6}$ \\
+FC4 & 20\,000 & 0.35 & 110.4 & 3.99 & 11.76 & 32.7 & -7.60 & 16.90 & $2.4\times10^{-8}$ & $2.9\times10^{-8}$ & $1.9\times10^{-6}$ \\
+FC5 & 20\,000 & 0.60 & 189.3 & 11.72 & 3.26 & 26.4 & -3.14 & 3.66 & $9.3\times10^{-8}$ & $9.8\times10^{-8}$ & $1.9\times10^{-6}$ \\
+FC6 & 20\,000 & 0.80 & 252.4 & 20.84 & 1.13 & 35.4 & -1.98 & 0.00$^a$ & $8.0\times10^{-9}$ & $1.4\times10^{-7}$ & $2.0\times10^{-6}$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $r_\omega$: largest residual of $\dot\alpha,\dot\beta,\dot\phi,\dot\theta,\dot\psi$ [rad/s] and $\dot p,\dot q,\dot r$ [rad/s$^2$] at trim. $|\Delta\alpha|_{10\,\mathrm{s}}$: largest change of $\alpha$ in a 10 s nonlinear simulation with the controls held at trim.
+$^a$LEF on its $0^\circ$ stop: the scheduled and fixed-LEF linear models are identical.}
+\end{table}

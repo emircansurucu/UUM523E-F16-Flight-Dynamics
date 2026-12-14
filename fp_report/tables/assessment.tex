@@ -1,0 +1,33 @@
+% Written by fp4_modes_fq.m - do not edit by hand
+\begin{table}[hbt!]
+\caption{\label{tab:assessment} Comparative assessment over the six flight conditions (bare airframe with LEF schedule, controls fixed)}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}l p{3.0cm} l X X p{2.7cm}@{}}
+\toprule
+ID & Quantity & Range over grid & MIL Cat.~A (CO) & MIL Cat.~B & Note \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{MIL-F-8785C (direct)}} \\
+M1 & $\zeta_{sp}$ & $0.39$--$0.75$ & L1 (all) & L1 (all) &  \\
+M2 & CAP [rad/s$^2$/g] & $0.131$--$0.483$ & L1; Level 3 not met at FC4 & L1 (all) & $n/\alpha\approx-V_Ta_{22}/g$ \\
+M3 & $\zeta_{p}$ & $0.059$--$0.247$ & L1 (all) & L1 (all) &  \\
+M4 & $d\delta_h/dV_T$ [deg/(m/s)] & $0.007$--$0.057$ & \multicolumn{2}{l}{Met (all)} & trim gradient across the grid \\
+M5 & $\zeta_d$ & $0.101$--$0.150$ & L2 (all) & L1 (all) & $|\phi/\beta|_d$ term included \\
+M6 & $\tau_R$ [s] & $0.18$--$1.07$ & L1; L2 at FC4 & L1 (all) &  \\
+M7 & Spiral $t_{1/2}$ [s] & $43$--$96$ & L1 (all) & L1 (all) & stable spiral \\
+M8 & $C_{n_\beta}$; $C_{l_\beta}$ [rad$^{-1}$] & $0.207$--$0.222$; $-0.172$--$-0.081$ & \multicolumn{2}{l}{Met (all)} &  \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{CS-25 Subpart B (comparative, non-binding)}} \\
+C1 & Trim residual; $\delta_h$ margin & $r\le 2.6\times10^{-7}$; $\ge17.4^\circ$ & \multicolumn{2}{l}{Met (all)} &  \\
+C2 & $d\delta_h/dV_T$ sign; $C_{m_\alpha}$ & $-0.392$--$-0.062$ & \multicolumn{2}{l}{Stable sense (all)} & no stick-force model \\
+C3 & $C_{n_\beta}$; $C_{l_\beta}$ & as M8 & \multicolumn{2}{l}{Met (all)} &  \\
+C4 & $\zeta_{sp}$ & $0.39$--$0.75$ & \multicolumn{2}{l}{Met (all)} & AC 25-7D: $\zeta_{sp}\ge0.18$ \\
+C5 & $\zeta_d$ & $0.101$--$0.150$ & \multicolumn{2}{l}{Met (all)} &  \\
+-- & Phugoid, roll mode, spiral, CAP &  & \multicolumn{2}{l}{No requirement} &  \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Supplementary: departure screening}} \\
+W & $C_{n_\beta,dyn}$; LCDP & $0.222$--$0.436$; $0.235$--$0.239$ & \multicolumn{2}{l}{Region A (all)} & Lecture 8 screening \\
+\bottomrule
+\end{tabularx}
+\end{table}

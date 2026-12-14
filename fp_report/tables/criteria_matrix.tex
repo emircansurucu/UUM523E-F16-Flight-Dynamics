@@ -1,0 +1,34 @@
+% Assessment framework (Final Project, Step 1): selected flying/handling-qualities criteria.
+% Needs booktabs and tabularx. Thresholds checked against MIL-F-8785C (1980), CS-25 Amdt 27 and FAA AC 25-7D.
+\begin{table}[p]
+\caption{\label{tab:criteria} Assessment framework: selected requirements, their applicability and the model quantity used}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l p{2.5cm} X p{2.7cm} p{1.5cm}@{}}
+\toprule
+ID & Source, clause & Requirement & Model quantity & Use \\
+\midrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{\textbf{MIL-F-8785C} (USAF, 1980). Piloted military airplanes, Classes I--IV, Flight Phase Categories A--C, Levels 1--3. F-16: Class IV. Assessed for Category A, interpreted as air-to-air combat (CO), and Category B (climb, cruise). Applied to the bare airframe with the LEF schedule; the flight control system is not modeled.} \\
+\addlinespace
+M1 & 3.2.2.1.2, Table IV & Short-period damping $\zeta_{sp}$. Cat.~A: Level 1 0.35--1.30, Level 2 0.25--2.00. Cat.~B: Level 1 0.30--2.00, Level 2 0.20--2.00. Level 3: $\ge 0.15$ & $\zeta_{sp}$ & Direct \\
+M2 & 3.2.2.1.1, Figs.~1--2 & Short-period frequency, $\mathrm{CAP}=\omega_{sp}^2/(n/\alpha)$. Cat.~A: Level 1 0.28--3.6 with $\omega_{sp}\ge 1.0$ rad/s, Level 2 0.16--10. Cat.~B: Level 1 0.085--3.6, Level 2 0.038--10 rad/s$^2$/g & $\omega_{sp}$, $n/\alpha$ & Direct \\
+M3 & 3.2.1.2 & Phugoid: Level 1 $\zeta_{p}\ge 0.04$, Level 2 $\zeta_{p}\ge 0$, Level 3 $T_2\ge 55$ s & $\zeta_{p}$, $T_2$ & Direct \\
+M4 & 3.2.1.1 & Speed stability: no aperiodic divergence of airspeed (Levels 1, 2); nose-down pitch control to fly faster. Level 3: $T_2\ge 6$ s & Trim $\delta_h$--$V_T$ gradient; real roots of $A$ & Direct, proxy \\
+M5 & 3.3.1.1, Table VI & Dutch roll, Level 1: Cat.~A (CO, Class IV) $\zeta_d\ge 0.4$, $\omega_{nd}\ge 1.0$ rad/s (other Cat.~A phases: $\zeta_d\ge 0.19$, $\zeta_d\omega_{nd}\ge 0.35$); Cat.~B $\zeta_d\ge 0.08$, $\zeta_d\omega_{nd}\ge 0.15$, $\omega_{nd}\ge 0.4$. Level 2: 0.02, 0.05, 0.4. Level 3: $\zeta_d\ge 0$, $\omega_{nd}\ge 0.4$. Minimum $\zeta_d\omega_{nd}$ raised when $\omega_{nd}^2|\phi/\beta|_d>20$ (rad/s)$^2$ & $\zeta_d$, $\omega_{nd}$, $|\phi/\beta|_d$ & Direct \\
+M6 & 3.3.1.2, Table VII & Roll-mode time constant $\tau_R\le$ 1.0, 1.4, 10 s (Cat.~A) and 1.4, 3.0, 10 s (Cat.~B) for Levels 1, 2, 3 & $\tau_R$ & Direct \\
+M7 & 3.3.1.3, Table VIII & Spiral: time to double bank angle $\ge$ 12, 8, 4 s (Cat.~A) and 20, 8, 4 s (Cat.~B) for Levels 1, 2, 3 & Spiral root & Direct \\
+M8 & 3.3.6.1, 3.3.6.3 & Steady sideslips: right pedal gives left sideslip; left roll control accompanies left sideslip (positive effective dihedral) & Signs of $C_{n_\beta}$, $C_{l_\beta}$ & Direct, sign \\
+\midrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{\textbf{CS-25 Amendment 27, Subpart B} (EASA; same clause numbers in 14 CFR Part 25). Certification of large aeroplanes, mostly qualitative requirements. The F-16 is not a CS-25 aeroplane: these clauses are a non-binding engineering comparison, not a compliance finding.} \\
+\addlinespace
+C1 & 25.161(c)(3) & Longitudinal trim in level flight from $1.3V_{SR1}$ to $V_{MO}/M_{MO}$ & Trim residuals, control margins & Comparative \\
+C2 & 25.171, 25.173(a),(c); AMC 25.173(c) & Pull to fly slower and push to fly faster; average stick-force gradient $\ge$ 4 N per 11.2 km/h between $0.85$ and $1.15V_{trim}$ & Sign of trim $\delta_h$--$V_T$ gradient, $C_{m_\alpha}$; no stick-force model & Comparative, partial \\
+C3 & 25.177(a),(b) & Static directional stability positive (rudder free); static lateral stability not negative (ailerons free) & $C_{n_\beta}>0$, $C_{l_\beta}<0$ & Comparative \\
+C4 & 25.181(a); AC 25-7D \S7.4.1.1.2 & Short period heavily damped, controls free and fixed. AC 25-7D: amplitude down to 1/10 within about two cycles, i.e., approximately $\zeta_{sp}\ge 0.18$ & $\zeta_{sp}$ & Comparative \\
+C5 & 25.181(b) & Dutch roll positively damped, controls free & $\zeta_d>0$ & Comparative \\
+\midrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{CS-25 Subpart B has no requirement on the phugoid, the roll-mode time constant, the spiral mode or CAP. The model has no stick or control-system dynamics, so all criteria are evaluated with the controls fixed. Category C (terminal flight phases) is outside the flight-condition grid. Configuration: clean, $x_{cg}=0.25\bar c$.} \\
+\bottomrule
+\end{tabularx}
+\end{table}

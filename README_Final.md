@@ -1,0 +1,64 @@
+# Final Project 4: Flying and Handling Qualities Assessment of the F-16
+
+UUM523E Advanced Flight Dynamics, ITU, Fall 2026 — Group 2
+Dilan Gelturan, Emirhan Oskay, Emircan Sürücü, Berat Alku
+
+A detailed Turkish description of the work is in `README_Final_TR.md`.
+
+## What the project does
+
+The F-16 model of Homework 1 is trimmed and linearized at six wings-level flight conditions, and its five principal modes are assessed against two frameworks:
+
+- **MIL-F-8785C**, applied directly (Class IV; Category A = air-to-air combat, Category B = climb and cruise);
+- **CS-25 Subpart B**, as a non-binding comparison (the F-16 is not a CS-25 aeroplane).
+
+The selected clauses, their applicability and the model quantities are listed in `fp_report/tables/criteria_matrix.tex`. The aircraft is assessed as a bare airframe with the LEF schedule (no flight control system), with the controls fixed.
+
+| Condition | FC1 | FC2 | FC3 | FC4 | FC5 | FC6 |
+|---|---|---|---|---|---|---|
+| Altitude [ft] | 5000 | 5000 | 5000 | 20 000 | 20 000 | 20 000 |
+| Mach | 0.35 | 0.60 | 0.80 | 0.35 | 0.60 | 0.80 |
+
+Clean configuration, x_cg = 0.25 c̄, γ = 0 (set in `fp4_config.m`).
+
+## How to run
+
+Requirements: MATLAB and Simulink R2023a or later, Optimization Toolbox.
+
+1. Open this folder in MATLAB.
+2. Type `run_FP`.
+
+The run takes about 1.5 minutes and reproduces every figure and table of the report. `F16_6DOF.slx` is used as it is and is never saved.
+
+## Files
+
+| File | Content |
+|---|---|
+| `run_FP.m` | Top-level script; runs the three scripts below in order |
+| `fp4_config.m` | Flight-condition grid and x_cg |
+| `fp4_trim_lin.m` | Trim, linearization (LEF scheduled and LEF fixed) and trim checks: derivative residuals, control and LEF limits, 10 s nonlinear hold |
+| `fp4_modes_fq.m` | Mode identification by eigenvector share, physics checks, MIL-F-8785C levels, CS-25 comparison, assessment map |
+| `fp4_validation.m` | Linear vs nonlinear responses at FC2 and FC4 (short period, Dutch roll, roll) |
+| `FP4_TrimLin.mat`, `FP4_ModesFQ.mat`, `FP4_Validation.mat` | Results of the three scripts |
+| `figures/FP4_*.png` | Pole map, CAP and Weissman plot, assessment map, validation plots |
+| `fp_report/tables/*.tex` | Report tables written by the code (`criteria_matrix.tex` is written by hand) |
+| `reference/standards/README.md` | Where to download MIL-F-8785C, CS-25 and AC 25-7D |
+
+The scripts use the course functions `init_F16`, `f16_modelInit`, `trim_F16`, `linearize_F16`, `lefTarife`, `f16_eval` and `sim_F16`.
+
+## Main results
+
+| | MIL Cat. A (air combat) | MIL Cat. B (cruise) | CS-25 (comparative) |
+|---|---|---|---|
+| Short period | Level 1 | Level 1 | heavily damped |
+| CAP | Level 1; FC4: Level 3 not met | Level 1 | no requirement |
+| Phugoid, spiral | Level 1 | Level 1 | no requirement |
+| Dutch roll | Level 2 at every point | Level 1 | positively damped |
+| Roll mode | Level 1; FC4: Level 2 | Level 1 | no requirement |
+| Static stability | met | met | met |
+
+- FC4 (20 000 ft, Mach 0.35, α = 11.8°) is the limiting condition.
+- With the LEF on its schedule, C_mα < 0 at every point; only with the LEF fixed does FC4 show C_mα > 0.
+- The two frameworks read the same Dutch-roll damping differently: CS-25 is met, MIL-F-8785C Category A gives Level 2.
+- The linear models agree with the nonlinear model at FC2 and FC4 (short-period pitch-rate error below 1 % of the peak).
+
