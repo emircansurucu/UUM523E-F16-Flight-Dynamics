@@ -34,8 +34,7 @@ for k = 1:n
     qbar = 0.5 * rho * VT^2;
     ps   = 286.792 * rho * T_atm;
 
-    c.VT = VT; c.h = h; c.qps = qbar / ps;
-    c.gamma = 0; c.beta = 0; c.phi = 0; c.nz = NaN; c.turn = false;
+    c = struct('VT', VT, 'h', h, 'qps', qbar/ps, 'gamma', 0, 'beta', 0, 'phi', 0, 'nz', NaN, 'turn', false);
 
     tr = trim_F16(M, c);
     [A_LEF(:,:,k),   B_LEF(:,:,k)]   = linearize_F16(M, tr, 'wind', 'tarife');
@@ -104,8 +103,11 @@ for k = 1:n
         sciTex(R.res.VTdot), sciTex(max(R.res.ang, R.res.rate)), sciTex(R.hold.alpha));
 end
 fprintf(fid, '\\bottomrule\n\\end{tabular}\n\n');
-fprintf(fid, '\\smallskip\n{\\footnotesize $r_\\omega$: largest residual of $\\dot\\alpha,\\dot\\beta,\\dot\\phi,\\dot\\theta,\\dot\\psi$ [rad/s] and $\\dot p,\\dot q,\\dot r$ [rad/s$^2$] at trim. $|\\Delta\\alpha|_{10\\,\\mathrm{s}}$: largest change of $\\alpha$ in a 10 s nonlinear simulation with the controls held at trim.\n');
-fprintf(fid, '$^a$LEF on its $0^\\circ$ stop: the scheduled and fixed-LEF linear models are identical.}\n\\end{table}\n');
+fprintf(fid, '\\smallskip\n{\\footnotesize $r_\\omega$: largest residual of $\\dot\\alpha,\\dot\\beta,\\dot\\phi,\\dot\\theta,\\dot\\psi$ [rad/s] and $\\dot p,\\dot q,\\dot r$ [rad/s$^2$] at trim. $|\\Delta\\alpha|_{10\\,\\mathrm{s}}$: largest change of $\\alpha$ in a 10 s nonlinear simulation with the controls held at trim.');
+if any(arrayfun(@(R) R.lim.lef_stop, Results))
+    fprintf(fid, '\n$^a$LEF on a stop: the scheduled and fixed-LEF linear models are identical.');
+end
+fprintf(fid, '}\n\\end{table}\n');
 fclose(fid);
 
 %% Local helpers

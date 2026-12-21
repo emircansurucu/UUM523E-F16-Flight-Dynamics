@@ -3,7 +3,7 @@
 UUM523E Advanced Flight Dynamics, ITU, Fall 2026 — Group 2
 Dilan Gelturan, Emirhan Oskay, Emircan Sürücü, Berat Alku
 
-A detailed Turkish description of the work is in `README_Final_TR.md`.
+A detailed Turkish description of the work is in `README_Final_TR.md`. The report is `fp_report/FP_Group2_Report.pdf`.
 
 ## What the project does
 
@@ -17,9 +17,9 @@ The selected clauses, their applicability and the model quantities are listed in
 | Condition | FC1 | FC2 | FC3 | FC4 | FC5 | FC6 |
 |---|---|---|---|---|---|---|
 | Altitude [ft] | 5000 | 5000 | 5000 | 20 000 | 20 000 | 20 000 |
-| Mach | 0.35 | 0.60 | 0.80 | 0.35 | 0.60 | 0.80 |
+| Mach | 0.35 | 0.50 | 0.60 | 0.35 | 0.50 | 0.60 |
 
-Clean configuration, x_cg = 0.25 c̄, γ = 0 (set in `fp4_config.m`).
+Clean configuration, x_cg = 0.25 c̄, γ = 0 (set in `fp4_config.m`). The aerodynamic data have no Mach dependence, so the grid stays at M ≤ 0.6, the range used in Homework 2 and the Midterm Project.
 
 ## How to run
 
@@ -28,7 +28,9 @@ Requirements: MATLAB and Simulink R2023a or later, Optimization Toolbox.
 1. Open this folder in MATLAB.
 2. Type `run_FP`.
 
-The run takes about 1.5 minutes and reproduces every figure and table of the report. `F16_6DOF.slx` is used as it is and is never saved.
+The run takes about one minute and reproduces every figure and table of the report. `F16_6DOF.slx` is used as it is and is never saved.
+
+The report is compiled from `fp_report/main.tex` with the AIAA class `new-aiaa.cls` (Overleaf template "Preparation of Papers for AIAA Technical Conferences"); the figures are read from `figures/`.
 
 ## Files
 
@@ -38,9 +40,10 @@ The run takes about 1.5 minutes and reproduces every figure and table of the rep
 | `fp4_config.m` | Flight-condition grid and x_cg |
 | `fp4_trim_lin.m` | Trim, linearization (LEF scheduled and LEF fixed) and trim checks: derivative residuals, control and LEF limits, 10 s nonlinear hold |
 | `fp4_modes_fq.m` | Mode identification by eigenvector share, physics checks, MIL-F-8785C levels, CS-25 comparison, assessment map |
-| `fp4_validation.m` | Linear vs nonlinear responses at FC2 and FC4 (short period, Dutch roll, roll) |
+| `fp4_validation.m` | Linear vs nonlinear responses at FC2 and FC4 (short period, Dutch roll, roll) and roll-mode test from an eigenvector initial condition |
 | `FP4_TrimLin.mat`, `FP4_ModesFQ.mat`, `FP4_Validation.mat` | Results of the three scripts |
 | `figures/FP4_*.png` | Pole map, CAP and Weissman plot, assessment map, validation plots |
+| `fp_report/main.tex`, `fp_report/FP_Group2_Report.pdf` | Report source and PDF |
 | `fp_report/tables/*.tex` | Report tables written by the code (`criteria_matrix.tex` is written by hand) |
 | `reference/standards/README.md` | Where to download MIL-F-8785C, CS-25 and AC 25-7D |
 
@@ -60,5 +63,4 @@ The scripts use the course functions `init_F16`, `f16_modelInit`, `trim_F16`, `l
 - FC4 (20 000 ft, Mach 0.35, α = 11.8°) is the limiting condition.
 - With the LEF on its schedule, C_mα < 0 at every point; only with the LEF fixed does FC4 show C_mα > 0.
 - The two frameworks read the same Dutch-roll damping differently: CS-25 is met, MIL-F-8785C Category A gives Level 2.
-- The linear models agree with the nonlinear model at FC2 and FC4 (short-period pitch-rate error below 1 % of the peak).
-
+- The linear models agree with the nonlinear model at FC2 and FC4: responses within 0.5 % of their peaks, and the roll time constant from an eigenvector initial condition within 0.3 % of the eigenvalue (FC4: 1.067 s vs 1.070 s).

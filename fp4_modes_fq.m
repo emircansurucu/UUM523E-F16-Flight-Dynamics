@@ -1,9 +1,11 @@
-%% FP4 Steps 4-5: modal characteristics and flying/handling-qualities criteria
+%% FP4 Steps 4-6: modal characteristics, flying/handling-qualities criteria, map
 %  Step 4: identifies the five principal modes of every scheduled-LEF model
-%  (A_LEF from fp4_trim_lin), checks them against classical approximations and
-%  writes fp_report/tables/modes.tex.
-%  Step 5: applies the flying/handling-qualities criteria (FQ structure, figures).
-%  Input: FP4_TrimLin.mat. Output: FP4_ModesFQ.mat, figures/FP4_*.png.
+%  (A_LEF from fp4_trim_lin) and checks them against classical approximations.
+%  Step 5: applies the MIL-F-8785C and CS-25 criteria (FQ structure).
+%  Step 6: worst level and limiting criterion at every point (assessment map).
+%  Input: FP4_TrimLin.mat. Output: FP4_ModesFQ.mat, figures/FP4_Poles.png,
+%  FP4_CAP_Weissman.png, FP4_FHQ_Map.png and fp_report/tables/modes.tex,
+%  static.tex, assessment.tex, map.tex.
 
 init_F16;                                   % S, b, cbar, Ixx, Iyy, Izz, Ixz
 here = fileparts(mfilename('fullpath'));
@@ -130,6 +132,7 @@ for k = 1:n
         sprintf('%d', f.lev.A), sprintf('%d', f.lev.B), f.C1, f.C2, f.C3, f.C4, f.C5, f.Cnb_dyn, f.LCDP);
 end
 
+writeStaticTable(fullfile(here, 'fp_report', 'tables', 'static.tex'), FQ, Modes);
 writeAssessmentTable(fullfile(here, 'fp_report', 'tables', 'assessment.tex'), FQ, Modes);
 
 %% Step 6: flight-condition assessment map
@@ -179,6 +182,8 @@ for k = 1:n
     plot(real(l.spir), 0, 's', 'Color', cols(k,:), 'MarkerFaceColor', cols(k,:), 'HandleVisibility', 'off');
 end
 xline(0, 'k--', 'HandleVisibility', 'off');
+slowRe = arrayfun(@(f) min(real([f.lam.ph f.lam.spir])), FQ);
+xlim([1.1*min(slowRe), 0.001]);
 xlabel('Re(\lambda) [1/s]'); ylabel('Im(\lambda) [rad/s]');
 title('Slow Modes (Circle: Phugoid, Square: Spiral)');
 legend('Location', 'northwest');
@@ -191,13 +196,14 @@ rectangle('Position', [0.35, 0.280, 0.95, 3.320], 'EdgeColor', 'r', 'LineStyle',
 for k = 1:n
     plot(FQ(k).zeta.sp, FQ(k).CAP, 'o', 'Color', cols(k,:), 'MarkerFaceColor', cols(k,:), 'MarkerSize', 7, 'DisplayName', FQ(k).id);
 end
-set(gca, 'YScale', 'log'); xlim([0.15 2.15]); ylim([0.05 6]);
-text(1.38, 0.11, 'Cat B Level 1', 'Color', 'b', 'FontWeight', 'bold');
+set(gca, 'YScale', 'log'); xlim([0.15 2.15]); ylim([0.05 20]);
+text(1.45, 2.60, 'Cat B Level 1', 'Color', 'b', 'FontWeight', 'bold');
 text(0.65, 2.30, 'Cat A Level 1', 'Color', 'r', 'FontWeight', 'bold');
 xlabel('\zeta_{sp}'); ylabel('CAP [rad/s^2/g]');
-yline(0.16, 'r:', 'Cat A Levels 2-3', 'LabelHorizontalAlignment', 'left', 'HandleVisibility', 'off');
+yline(0.16, 'r-.', 'LineWidth', 1.0, 'HandleVisibility', 'off');
+text(1.02, 0.185, 'Cat A Levels 2-3 lower limit', 'Color', 'r');
 title('Short-period CAP and damping (MIL-F-8785C)');
-legend('Location', 'northeast');
+legend('Location', 'northeast', 'NumColumns', 3);
 
 subplot(1,2,2); hold on; grid on;
 for k = 1:n
@@ -205,8 +211,8 @@ for k = 1:n
 end
 xline(0, 'k--', 'HandleVisibility', 'off');
 yline(0, 'k--', 'HandleVisibility', 'off');
-xlim([-0.05 0.30]); ylim([-0.05 0.50]);
-text(0.03, 0.44, 'Region A (Departure Resistant)', 'FontWeight', 'bold', 'Color', [0 0.45 0]);
+xlim([-0.05 0.30]); ylim([-0.05 0.55]);
+text(0.01, 0.51, 'Region A (Departure Resistant)', 'FontWeight', 'bold', 'Color', [0 0.45 0]);
 xlabel('LCDP'); ylabel('C_{n\beta,dyn}');
 title('Weissman Departure Susceptibility');
 legend('Location', 'southeast');
@@ -389,6 +395,23 @@ m(4) = min(lo(md.dr.zeta, dr(1)), lo(md.dr.wn, dr(3)));
 if zw > 0, m(4) = min(m(4), lo(md.dr.zeta*md.dr.wn, zw)); end
 m(5) = hi(md.roll.tau, tR);
 if real(md.spir.lam) > 0, m(6) = lo(md.spir.t2, t2); end
+end
+
+%% Local functions: static derivatives table
+function writeStaticTable(file, FQ, Modes)
+% fp_report/tables/static.tex: derivatives and criterion inputs at every point
+fid = fopen(file, 'w');
+fprintf(fid, '%% Written by fp4_modes_fq.m - do not edit by hand\n');
+fprintf(fid, '\\begin{table}[hbt!]\n\\caption{\\label{tab:static} Static derivatives and criterion inputs (scheduled LEF; fixed-LEF $C_{m_\\alpha}$ for comparison); derivatives in rad$^{-1}$}\n');
+fprintf(fid, '\\centering\n\\footnotesize\n\\begin{tabular}{lccccccccc}\n\\toprule\n');
+fprintf(fid, 'ID & $C_{m_\\alpha}$ & $C_{m_\\alpha}$, LEF fixed & $C_{l_\\beta}$ & $C_{n_\\beta}$ & $d\\delta_h/dV_T$ [deg/(m/s)] & $n/\\alpha$ [g/rad] & CAP [rad/s$^2$/g] & $|\\phi/\\beta|_d$ & $\\omega_{nd}^2|\\phi/\\beta|_d$ \\\\\n\\midrule\n');
+for k = 1:numel(FQ)
+    f = FQ(k);  dr = Modes(k).dr;
+    fprintf(fid, '%s & %.3f & %.3f & %.3f & %.3f & %.3f & %.2f & %.3f & %.2f & %.1f \\\\\n', f.id, f.Cma, f.Cma_fixed, ...
+        f.Clb, f.Cnb, f.ddhdV, f.n_alpha, f.CAP, dr.phib, dr.wn^2*dr.phib);
+end
+fprintf(fid, '\\bottomrule\n\\end{tabular}\n\\end{table}\n');
+fclose(fid);
 end
 
 %% Local functions: comparative assessment table
