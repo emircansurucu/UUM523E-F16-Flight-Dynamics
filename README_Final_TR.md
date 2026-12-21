@@ -51,7 +51,7 @@ Rapor `fp_report/main.tex`'ten AIAA sınıfı `new-aiaa.cls` ile derlenir (Overl
 - Temiz konfigürasyon, CG 0,25 c̄.
 - Modelde stick ve kontrol sistemi yok; bütün ölçütler "kumandalar sabit" için değerlendirildi.
 
-**MIL-F-8785C ölçütleri.** Eşikler Lecture 8'deki tablolarla da karşılaştırıldı; hepsi aynı.
+**MIL-F-8785C ölçütleri.** Eşikler standardın asıl metninden (everyspec.com kopyası) doğrulandı: Tablo IV, Tablo VI (CO ve GA satırı ve |φ/β| katsayıları 0,014 / 0,009 / 0,005), Tablo VII, Madde 3.2.1.2 ve Şekil 1–2 (CAP çizgileri ve frekans tabanları). Lecture 8'deki değerler de aynı.
 
 | # | Madde | Level 1 eşiği (Kat. A / Kat. B) | Not |
 |---|---|---|---|
@@ -240,9 +240,22 @@ Hesaplama altyapısı (trim, doğrusallaştırma, modlar) doğruydu ve korundu. 
 4. **Workspace kırılganlığı giderildi.** Betikler ortak workspace'te çalıştığı için önceden kalan bir değişken (örneğin `c`) `fp4_trim_lin`'i bozuyordu. `run_FP` artık `clearvars` ile başlıyor ve `fp4_trim_lin` koşul yapısını her noktada sıfırdan kuruyor.
 5. **Statik türev tablosu** (`static.tex`) artık koddan üretiliyor.
 6. **Şekil düzeltmeleri:** Yavaş mod panelinde spiral kökü eksen kenarına yapışıyordu; CAP şeklinde lejant ve etiketler çakışıyordu.
-7. **Rapor yazıldı:** `fp_report/main.tex` (AIAA, Midterm raporuyla aynı biçim).
+7. **Rapor yazıldı:** `fp_report/main.tex` (AIAA, Midterm raporuyla aynı biçim), 13 sayfa, derleme uyarısız.
+8. **MIL-F-8785C eşikleri asıl metinden doğrulandı** (Bölüm 3.1). Kaynakça tarihleri resmî sayfalardan kontrol edildi (CS-25 Amdt 27: Aralık 2021; AC 25-7D: Mayıs 2018; MIL-STD-1797A: Ocak 1990).
+9. **R2023a uyumu:** Kodda R2023a'dan yeni bir fonksiyon yok (en yenileri `xline`/`yline`, R2018b). Model R2023a formatında kayıtlı. Testler R2024b'de yapıldı; makinede R2023a yok.
+10. **Teslim paketi** hazırlandı (Bölüm 5).
 
-## 5. Sınırlamalar
+## 5. Teslim paketi (Ninova)
+
+Repo kökündeki `FP_Group2_Submission/` klasörü ve `FP_Group2_Submission.zip`, Ninova'ya yüklenecek dosyaları içerir. İkisi de git dışında (`.gitignore`); repodaki dosyalardan kopyalanarak kurulur. Eski ödevlerin dosyaları, `F16_6DOF_R2024b.slx`, `reference/bhattacharya-f16/` ve bu Türkçe README pakette yok.
+
+İçerik: `README.md` (= `README_Final.md`), `run_FP.m` ve gereken bütün m-dosyaları, `F16_6DOF.slx` (R2023a), `data/` altındaki iki veri dosyası, `figures/FP4_*.png`, `FP4_*.mat`, `fp_report/` (rapor PDF'i, `main.tex`, tablolar) ve `reference/standards/README.md`.
+
+Paket boş bir klasörde, repo MATLAB yolunda değilken çalıştırıldı: `run_FP` 43 s'de uyarısız bitti, bütün şekil ve tabloları üretti, tablolar repodakilerle birebir aynı çıktı ve model dosyası değişmedi.
+
+**Eksik olan tek şey sunum:** PDF'i (ve pptx'i) pakete ekleyip zip'i yeniden oluşturun.
+
+## 6. Sınırlamalar
 
 - **Bare airframe:** Gerçek F-16 fly-by-wire kontrol sistemiyle uçuyor. Sonuçlar kontrol sistemi olmayan uçağın niteliklerini gösteriyor; MIL-F-8785C ise kontrol sistemli uçağı kastediyor. Sonuçlar, uçağın hangi artırıma (yaw damper, pitch augmentation) ihtiyaç duyduğunu gösteriyor.
 - **Stick ve kuvvet dinamiği yok:** "Kumandalar serbest" durumları ve stick force eğimleri (CS 25.173(c)) değerlendirilemedi.
@@ -251,6 +264,6 @@ Hesaplama altyapısı (trim, doğrusallaştırma, modlar) doğruydu ve korundu. 
 - **Kategori C** (yaklaşma, iniş) ızgarada yok.
 - **CAP için n/α yaklaşık:** −V_T·a₂₂/g olarak alındı. Bütün noktalarda n/α > 3,6 olduğu için Şekil 1'deki frekans tabanları devreye girmiyor.
 
-## 6. Dosyalar
+## 7. Dosyalar
 
 Dosya listesi `README_Final.md`'de. Standartların nereden indirileceği `reference/standards/README.md`'de.

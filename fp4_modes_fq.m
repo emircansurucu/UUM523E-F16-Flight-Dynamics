@@ -403,7 +403,7 @@ function writeStaticTable(file, FQ, Modes)
 fid = fopen(file, 'w');
 fprintf(fid, '%% Written by fp4_modes_fq.m - do not edit by hand\n');
 fprintf(fid, '\\begin{table}[hbt!]\n\\caption{\\label{tab:static} Static derivatives and criterion inputs (scheduled LEF; fixed-LEF $C_{m_\\alpha}$ for comparison); derivatives in rad$^{-1}$}\n');
-fprintf(fid, '\\centering\n\\footnotesize\n\\begin{tabular}{lccccccccc}\n\\toprule\n');
+fprintf(fid, '\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{4pt}\n\\begin{tabular}{lccccccccc}\n\\toprule\n');
 fprintf(fid, 'ID & $C_{m_\\alpha}$ & $C_{m_\\alpha}$, LEF fixed & $C_{l_\\beta}$ & $C_{n_\\beta}$ & $d\\delta_h/dV_T$ [deg/(m/s)] & $n/\\alpha$ [g/rad] & CAP [rad/s$^2$/g] & $|\\phi/\\beta|_d$ & $\\omega_{nd}^2|\\phi/\\beta|_d$ \\\\\n\\midrule\n');
 for k = 1:numel(FQ)
     f = FQ(k);  dr = Modes(k).dr;

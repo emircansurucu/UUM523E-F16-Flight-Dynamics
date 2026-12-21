@@ -8,3 +8,7 @@ slprj/
 
 # Standards PDFs (large, publicly available; see reference/standards/README.md)
 reference/standards/*.pdf
+
+# Ninova teslim paketi (repodaki dosyalardan kurulur, git dışında)
+FP_Group2_Submission/
+FP_Group2_Submission.zip
