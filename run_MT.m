@@ -18,10 +18,11 @@
 %  Çalıştırma:  >> run_MT
 
 here = fileparts(mfilename('fullpath'));
-run(fullfile(here, 'init_F16.m'));
+addpath(fullfile(here, 'lib'), fullfile(here, 'model'));
+run(fullfile(here, 'lib', 'init_F16.m'));
 groupNo = 2;
 figDir  = fullfile(here, 'figures');
-load_system(fullfile(here, 'F16_6DOF.slx'));
+load_system(fullfile(here, 'model', 'F16_6DOF.slx'));
 warning('off', 'Simulink:Engine:InitStatesInArrayFormatShouldBeAvoided');
 d2r = pi/180;  r2d = 180/pi;
 linName = {'i', 'ii', 'iii'};
@@ -61,7 +62,7 @@ for xc = [0.25 0.35]
     F16_6DOF([], [], [], 'term');
 end
 
-hw2 = load(fullfile(here, 'HW2_Group2.mat'), 'A_Wind');
+hw2 = load(fullfile(here, 'results', 'HW2_Group2.mat'), 'A_Wind');
 fprintf('\nHazırlık - trim (deg) ve HW2_Group2.mat ile fark:\n');
 fprintf('%5s %9s %8s %8s %8s %8s %8s %8s %9s %10s\n', 'koşul', 'VT[m/s]', 'alpha', ...
         'phi', 'theta', 'dh', 'dlef', 'dT[%]', 'J', 'A farkı');
@@ -302,7 +303,7 @@ fprintf('\nLEF sabitken (A_fix) tam modelin özdeğerleri:\n');
 for j = 1:3, fprintf('  %-4s %s\n', linName{j}, eigStr(eig(A_fix(:,:,j)))); end
 
 %% 4. Sonuç dosyası
-resFile = fullfile(here, sprintf('MT_Group%d.mat', groupNo));
+resFile = fullfile(here, 'results', sprintf('MT_Group%d.mat', groupNo));
 save(resFile, 'Sim_i', 'Sim_ii', 'Sim_iii', 'StabParams', 'StabDerivs', ...
      'Eig_Full', 'Eig_Lon', 'Eig_Lat', 'Modes_Full', 'Modes_Dec');
 fprintf('\nKaydedildi: %s\n', resFile);

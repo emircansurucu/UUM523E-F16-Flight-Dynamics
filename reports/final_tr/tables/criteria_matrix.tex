@@ -1,0 +1,33 @@
+% Turkce ceviri: tables/criteria_matrix.tex
+\begin{table}[p]
+\caption{\label{tab:criteria} Değerlendirme çerçevesi: seçilen gereksinimler, uygulanabilirlikleri ve kullanılan model büyüklüğü}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l p{2.5cm} X p{2.7cm} p{2.0cm}@{}}
+\toprule
+ID & Kaynak, madde & Gereksinim & Model büyüklüğü & Kullanım \\
+\midrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{\textbf{MIL-F-8785C} (USAF, 1980). Pilotlu askerî uçaklar, Class I--IV, Uçuş Fazı Kategorileri A--C, Level 1--3. F-16: Class IV. Hava muharebesi (CO) olarak yorumlanan Kategori A ve Kategori B (tırmanma, seyir) için değerlendirilir. LEF tarifeli çıplak uçağa uygulanır; uçuş kontrol sistemi modellenmemiştir.} \\
+\addlinespace
+M1 & 3.2.2.1.2, Table IV & Short period sönümü $\zeta_{sp}$. Kat.~A: Level 1 0.35--1.30, Level 2 0.25--2.00. Kat.~B: Level 1 0.30--2.00, Level 2 0.20--2.00. Level 3: $\ge 0.15$ & $\zeta_{sp}$ & Doğrudan \\
+M2 & 3.2.2.1.1, Figs.~1--2 & Short period frekansı, $\mathrm{CAP}=\omega_{sp}^2/(n/\alpha)$. Kat.~A: Level 1 0.28--3.6 ve $\omega_{sp}\ge 1.0$ rad/s, Level 2 0.16--10. Kat.~B: Level 1 0.085--3.6, Level 2 0.038--10 rad/s$^2$/g & $\omega_{sp}$, $n/\alpha$ & Doğrudan \\
+M3 & 3.2.1.2 & Phugoid: Level 1 $\zeta_{p}\ge 0.04$, Level 2 $\zeta_{p}\ge 0$, Level 3 $T_2\ge 55$ s & $\zeta_{p}$, $T_2$ & Doğrudan \\
+M4 & 3.2.1.1 & Hız kararlılığı: hızda aperiyodik ıraksama yok (Level 1, 2); daha hızlı uçmak için burun aşağı kumanda. Level 3: $T_2\ge 6$ s & Trim $\delta_h$--$V_T$ eğimi; $A$'nın gerçel kökleri & Doğrudan, dolaylı ölçü \\
+M5 & 3.3.1.1, Table VI & Dutch roll, Level 1: Kat.~A (CO, Class IV) $\zeta_d\ge 0.4$, $\omega_{nd}\ge 1.0$ rad/s (diğer Kat.~A fazları: $\zeta_d\ge 0.19$, $\zeta_d\omega_{nd}\ge 0.35$); Kat.~B $\zeta_d\ge 0.08$, $\zeta_d\omega_{nd}\ge 0.15$, $\omega_{nd}\ge 0.4$. Level 2: 0.02, 0.05, 0.4. Level 3: $\zeta_d\ge 0$, $\omega_{nd}\ge 0.4$. $\omega_{nd}^2|\phi/\beta|_d>20$ (rad/s)$^2$ olduğunda en küçük $\zeta_d\omega_{nd}$ yükseltilir & $\zeta_d$, $\omega_{nd}$, $|\phi/\beta|_d$ & Doğrudan \\
+M6 & 3.3.1.2, Table VII & Roll modu zaman sabiti $\tau_R\le$ 1.0, 1.4, 10 s (Kat.~A) ve 1.4, 3.0, 10 s (Kat.~B); sırasıyla Level 1, 2, 3 & $\tau_R$ & Doğrudan \\
+M7 & 3.3.1.3, Table VIII & Spiral: yatış açısının iki katına çıkma süresi $\ge$ 12, 8, 4 s (Kat.~A) ve 20, 8, 4 s (Kat.~B); sırasıyla Level 1, 2, 3 & Spiral kökü & Doğrudan \\
+M8 & 3.3.6.1, 3.3.6.3 & Kalıcı yana kayış: sağ pedal sola yana kayış verir; sola yana kayışa sola roll kumandası eşlik eder (pozitif etkin dihedral) & $C_{n_\beta}$, $C_{l_\beta}$ işaretleri & Doğrudan, işaret \\
+\midrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{\textbf{CS-25 Amendment 27, Subpart B} (EASA; 14 CFR Part 25'te madde numaraları aynıdır). Büyük uçakların sertifikasyonu, çoğunlukla nitel gereksinimler. F-16 bir CS-25 uçağı değildir: bu maddeler bağlayıcı olmayan bir mühendislik karşılaştırmasıdır, uygunluk bulgusu değildir.} \\
+\addlinespace
+C1 & 25.161(c)(3) & Düz uçuşta $1.3V_{SR1}$'den $V_{MO}/M_{MO}$'ya kadar boylamsal trim & Trim artıkları, kumanda payları & Karşılaştırmalı \\
+C2 & 25.171, 25.173(a),(c); AMC 25.173(c) & Yavaşlamak için çekme, hızlanmak için itme; $0.85$ ile $1.15V_{trim}$ arasında ortalama kol kuvveti eğimi $\ge$ 4 N / 11.2 km/h & Trim $\delta_h$--$V_T$ eğiminin işareti, $C_{m_\alpha}$; kol kuvveti modeli yok & Karşılaştırmalı, kısmi \\
+C3 & 25.177(a),(b) & Statik yön kararlılığı pozitif (rudder serbest); statik yanal kararlılık negatif değil (aileronlar serbest) & $C_{n_\beta}>0$, $C_{l_\beta}<0$ & Karşılaştırmalı \\
+C4 & 25.181(a); AC 25-7D \S7.4.1.1.2 & Short period kuvvetli sönümlü, kumandalar serbest ve sabitken. AC 25-7D: genlik yaklaşık iki çevrimde 1/10'a iner, yani yaklaşık $\zeta_{sp}\ge 0.18$ & $\zeta_{sp}$ & Karşılaştırmalı \\
+C5 & 25.181(b) & Dutch roll pozitif sönümlü, kumandalar serbest & $\zeta_d>0$ & Karşılaştırmalı \\
+\midrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{CS-25 Subpart B'nin phugoid, roll modu zaman sabiti, spiral mod veya CAP için gereksinimi yoktur. Modelde kol veya kontrol sistemi dinamiği olmadığı için bütün ölçütler kumandalar sabitken değerlendirilir. Kategori C (son uçuş fazları) uçuş koşulu ızgarasının dışındadır. Konfigürasyon: temiz, $x_{cg}=0.25\bar c$.} \\
+\bottomrule
+\end{tabularx}
+\end{table}

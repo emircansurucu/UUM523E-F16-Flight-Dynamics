@@ -1,0 +1,20 @@
+% Turkce ceviri: tables/validation.tex
+\begin{table}[hbt!]
+\caption{\label{tab:validation} Doğrusal modellerin doğrusal olmayan doğrulaması: yanıt hataları ve mod değerleri (özdeğer / doğrusal yanıt / doğrusal olmayan yanıt)}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & Short period & \multicolumn{2}{c}{Dutch roll} & \multicolumn{2}{c}{Roll} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ID & $q$ RMSE [deg/s] (tepenin \%'si) & $\omega_n$ [rad/s] & $\zeta$ & $p$ RMSE [deg/s] (tepenin \%'si) & $\tau_R$ [s], özdeğer / NL \\
+\midrule
+FC2 & 0.0017 (0.4) & 3.20 / 3.20 / 3.20 & 0.131 / 0.126 / 0.126 & 0.0102 (0.2) & 0.301 / 0.301 \\
+FC4 & 0.0002 (0.1) & 2.19 / 2.19 / 2.19 & 0.140 / 0.154 / 0.154 & 0.0167 (0.5) & 1.067 / 1.070 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Girişler: 0.2$^\circ$ stabilatör doublet'i, 2.0$^\circ$ rudder doublet'i ve $-0.5^\circ$ aileron darbesi; doğrusal model yüzey eyleyicilerini içerir. Dutch roll: iki yanıta da uygulanan, $\beta$'nın logaritmik azalması. Roll modu: roll modu özvektörü boyunca başlangıç durumu ($p_0=2$ deg/s, kumandalar trimde); doğrusal olmayan $\tau_R$, $p$'nin $p_0/e$'ye düşme süresidir. NL: doğrusal olmayan.}
+\end{table}

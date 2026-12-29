@@ -15,11 +15,12 @@
 %  Calistirma:  >> run_HW1
 
 here = fileparts(mfilename('fullpath'));
-run(fullfile(here, 'init_F16.m'));
+addpath(fullfile(here, 'lib'), fullfile(here, 'model'));
+run(fullfile(here, 'lib', 'init_F16.m'));
 groupNo = 2;
 figDir  = fullfile(here, 'figures');
 if ~isfolder(figDir), mkdir(figDir); end
-load_system(fullfile(here, 'F16_6DOF.slx'));
+load_system(fullfile(here, 'model', 'F16_6DOF.slx'));
 
 %% Ucus kosulu: 0.4 Mach, 10000 ft (Stevens-Lewis-Johnson App. A.6, SI)
 h     = h_val_m;
@@ -77,7 +78,7 @@ for i = 1:5
 end
 
 %% 3. Sonuc dosyasi
-resFile = fullfile(here, sprintf('HW1_Group%d.mat', groupNo));
+resFile = fullfile(here, 'results', sprintf('HW1_Group%d.mat', groupNo));
 save(resFile, 'AeroResults', 'ThrustResults');
 fprintf('\nSonuc dosyasi kaydedildi: %s\n', resFile);
 

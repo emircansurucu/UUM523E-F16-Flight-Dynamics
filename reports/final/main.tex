@@ -1,0 +1,283 @@
+% UUM 523E Final Project report, Group 2 (Project 4: Flying and Handling Qualities)
+% Compile with the AIAA template class new-aiaa.cls
+% (Overleaf: "Preparation of Papers for AIAA Technical Conferences").
+% Every table except tables/criteria_matrix.tex and every figure in figures/
+% is written by run_FP.m.
+\documentclass[conf]{new-aiaa}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable,tabularx}
+\setlength\LTleft{0pt}
+\graphicspath{{figures/}}
+\makeatletter
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{hidelinks}}{}}  % no link boxes
+\makeatother
+
+\title{Flying and Handling Qualities Assessment of the F-16 Against MIL-F-8785C and CS-25}
+
+\author{Dilan Gelturan, Emirhan Oskay, Emircan S\"ur\"uc\"u and Berat Alku\footnote{Graduate students, Faculty of Aeronautics and Astronautics; UUM 523E Advanced Flight Dynamics, Group 2.}}
+\affil{Istanbul Technical University, 34469 Maslak, Istanbul, Turkey}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The flying qualities of the F-16 are assessed over a grid of six wings-level conditions (5000 and 20\,000~ft, Mach 0.35--0.60) with a nonlinear six-degree-of-freedom model. MIL-F-8785C is applied directly, and the civil specification CS-25 Subpart B only as a non-binding comparison. Each condition is trimmed and linearized with the leading-edge flap on its schedule, and the five principal modes are compared with the criteria. For climb and cruise (Category~B) all six conditions are Level~1. For air-to-air combat (Category~A) the Dutch-roll damping, $\zeta_d=0.11$--$0.15$, limits the bare airframe to Level~2 everywhere. At 20\,000~ft and Mach 0.35 the control anticipation parameter does not meet even Level~3. A Mach sweep shows that this deficiency starts abruptly where the trim angle of attack passes $10^\circ$ (Mach 0.38), because the static margin drops there from 10.7\,\% to nearly zero, and that it is deepest between the grid points. CS-25 is met at all conditions, because it asks only for positive Dutch-roll damping and has no requirement on the control anticipation parameter or the roll mode. In nonlinear simulations at two conditions the rms difference from the linear models is about 0.5\,\% of the peak response or less.
+\end{abstract}
+
+\section*{Nomenclature}
+
+{\renewcommand\arraystretch{1.0}
+\noindent\begin{longtable*}{@{}l @{\quad=\quad} l@{}}
+$A$, $B$; $a_{ij}$ & state and input matrices of the linear model; element $(i,j)$ of $A$ \\
+$b$, $\bar c$, $S$ & wing span, mean aerodynamic chord, wing area; m, m, m$^2$ \\
+CAP & control anticipation parameter, $\omega_{sp}^2/(n/\alpha)$, rad/s$^2$/g \\
+$C_{l_\beta}$, $C_{n_\beta}$, $C_{m_\alpha}$ & rolling, yawing and pitching moment derivatives, rad$^{-1}$ \\
+$C_{L_\alpha}$ & lift-curve slope, rad$^{-1}$ \\
+$C_{n_\beta,dyn}$, LCDP & dynamic directional stability and lateral control divergence parameter \\
+$g$ & gravitational acceleration, m/s$^2$ \\
+$h$, $M$ & altitude, ft; Mach number \\
+$I_{xx}$, $I_{yy}$, $I_{zz}$, $I_{xz}$ & moments and product of inertia, kg\,m$^2$ \\
+$m$ & mass, kg \\
+$n/\alpha$ & steady normal load factor per unit angle of attack, g/rad \\
+$p$, $q$, $r$ & body-axis roll, pitch and yaw rates, rad/s \\
+$\bar q$ & dynamic pressure, Pa \\
+$T$, $T_2$, $t_{1/2}$ & period; times to double and to half amplitude, s \\
+$V_T$ & true airspeed, m/s \\
+$x_{cg}$ & center-of-gravity position, fraction of $\bar c$ \\
+$\alpha$, $\beta$ & angle of attack and sideslip angle, rad \\
+$\delta_T$; $\delta_h$, $\delta_a$, $\delta_r$, $\delta_{lef}$ & throttle, \%; stabilator, aileron, rudder and leading-edge flap deflections, deg \\
+$\lambda$, $\zeta$, $\omega_n$ & eigenvalue (s$^{-1}$), damping ratio, natural frequency (rad/s) \\
+$\tau_R$ & roll-mode time constant, s \\
+$\phi$, $\theta$ & bank and pitch angles, rad \\
+$|\phi/\beta|_d$ & ratio of bank angle to sideslip amplitudes in the Dutch roll \\
+\multicolumn{2}{@{}l}{\emph{Subscripts}}\\
+$sp$, $p$, $d$ & short period, phugoid, Dutch roll \\
+\end{longtable*}}
+\setcounter{table}{0}  % the nomenclature list must not count as a table
+
+\section{Introduction}
+
+\lettrine{F}{lying} and handling qualities describe how easily and precisely a pilot can fly an airplane through a task. The pilot's own judgment is recorded with the Cooper--Harper rating scale~\cite{cooper}. At the design stage, before a pilot can fly the airplane, the judgment is replaced by requirements on quantities that can be computed: the damping and frequency of the oscillatory modes, the time constants of the real modes, and the static stability. How these requirements developed, and where they fall short, is reviewed by Mitchell et al.~\cite{mitchell}.
+
+The requirements depend on who writes them. The military specification MIL-F-8785C~\cite{mil8785c} gives numerical boundaries for each mode, graded in three levels and tied to the airplane class and the flight phase; the data behind the boundaries are documented by Moorhouse and Woodcock~\cite{moorhouse}. One of its longitudinal criteria, the control anticipation parameter (CAP), goes back to Bihrle~\cite{bihrle}, who related the initial pitch acceleration felt by the pilot to the final change of load factor. The civil specifications for transport airplanes, CS-25~\cite{cs25} and 14 CFR Part 25~\cite{far25}, give mostly qualitative requirements, interpreted through guidance such as FAA AC 25-7D~\cite{ac257d}. The two kinds of document are normally applied to different airplanes, and applying both to the same dynamics shows what each of them actually asks for.
+
+This report applies both to one airplane, the F-16, whose nonlinear aerodynamic data are public~\cite{tp1538}. It asks how the predicted flying qualities vary with flight condition, and how the two frameworks judge the same dynamic behavior. It makes three contributions. First, eight MIL-F-8785C criteria and five CS-25 clauses are evaluated from the same six linear models, so that every difference in the result comes from the requirement and not from the analysis. Second, a Mach sweep between the grid points locates where the deficiencies begin and traces the most severe one to its aerodynamic cause. Third, the linear predictions are checked with the nonlinear model at a well-behaved and at the most deficient grid point. The assessment is an engineering comparison, not a certification activity: MIL-F-8785C is applied directly, because the F-16 is a Class~IV airplane within its scope, and CS-25 only as a comparison. No statement of compliance or non-compliance with CS-25 is made.
+
+Section~II selects the criteria and states their applicability. Section~III defines the flight conditions and gives the trim and linearization results. Section~IV identifies the modes, Sec.~V applies the criteria and compares the frameworks, and Sec.~VI gives the flight-condition map, the Mach sweep and the nonlinear validation. The model, the trim routine and the linearization are those of the group's earlier work~\cite{mt}. The script \texttt{run\_FP.m} drives the unchanged Simulink model \texttt{F16\_6DOF.slx} (MATLAB R2023a) and writes every figure and every table except Table~\ref{tab:criteria}. Units are SI and angles are in radians unless stated otherwise.
+
+\section{Assessment Framework}
+
+\subsection{Sources and their applicability}
+MIL-F-8785C~\cite{mil8785c} covers piloted military airplanes. The F-16 belongs to Class~IV, high-maneuverability airplanes. Flight phases are grouped into Category~A (rapid maneuvering and precise tracking, such as air-to-air combat, CO), Category~B (gradual maneuvers such as climb and cruise) and Category~C (terminal phases such as approach and landing). The boundaries are given for three levels: Level~1 is clearly adequate for the mission, Level~2 is adequate with some increase in pilot workload or loss of mission effectiveness, and at Level~3 the airplane can still be controlled safely. The level that is required depends on where the airplane flies. For an airplane without failures, paragraph 3.1.10.1 and Table~II ask for Level~1 inside the Operational Flight Envelope, where the mission is flown, and for Level~2 inside the wider Service Flight Envelope. A Level~2 result is therefore a deficiency if the condition belongs to the operational envelope of that flight phase, and a result below Level~3 is a deficiency anywhere. MIL-F-8785C was superseded by MIL-STD-1797A~\cite{mil1797}, but it is used here because it states its boundaries directly.
+
+CS-25 Subpart B~\cite{cs25} gives the flight requirements for the certification of large aeroplanes; 14 CFR Part 25, Subpart B~\cite{far25} has the same clause numbers and nearly the same text. Its stability requirements are mostly qualitative: the aeroplane must be trimmable and statically stable in speed, direction and roll, its short period must be ``heavily damped'' and its Dutch roll ``positively damped''. AC 25-7D~\cite{ac257d} (\S7.4.1.1.2) accepts a short period as heavily damped if its amplitude decays to one tenth within about two cycles. For a second-order mode this means $\exp\!\big(-4\pi\zeta/\sqrt{1-\zeta^2}\big)\le0.1$, i.e., $\zeta_{sp}\ge0.18$, which is the value used here.
+
+\subsection{Selected criteria}
+Table~\ref{tab:criteria} lists the eight MIL-F-8785C criteria (M1--M8) and the five CS-25 clauses (C1--C5), the model quantity used for each, and whether its use is direct or comparative. The selection covers the five principal modes and the static stability and trim requirements that the model can evaluate. Category~A is taken as air-to-air combat, and Category~C is outside the grid because no approach or landing configuration is studied.
+
+The model has no flight control system and no stick or feel system. The object of the assessment is therefore the bare airframe with the leading-edge flap (LEF) on its schedule and the controls fixed. Requirements on stick forces and on controls-free behavior are evaluated only through the sign of the corresponding stability derivative or trim gradient.
+
+For the Dutch roll, Table~VI of MIL-F-8785C has two Level~1 rows for Class~IV in Category~A: $\zeta_d\ge0.4$ and $\omega_{nd}\ge1.0$ rad/s for combat and ground attack, and $\zeta_d\ge0.19$ and $\zeta_d\omega_{nd}\ge0.35$ rad/s for the other phases. The combat row is used; the levels found in Sec.~V are the same with either row.
+
+\input{tables/criteria_matrix.tex}
+
+\section{Flight Conditions, Trim and Linearization}
+
+\subsection{Model}
+The plant is a nonlinear Simulink model~\cite{mt} with rigid-body equations of motion over a flat, nonrotating Earth, the standard atmosphere of Stevens, Lewis and Johnson~\cite{slj}, the TP-1538 aerodynamic coefficient build-up with its lookup tables, the engine with its power lag, first-order surface actuators with rate and position limits ($\tau=0.0495$~s), and the LEF schedule
+\begin{equation}
+\delta_{lef}=1.38\,\frac{2s+7.25}{s+7.25}\,\alpha-9.05\,\frac{\bar q}{p_s}+1.45 \quad [\mathrm{deg}],\qquad 0\le\delta_{lef}\le25^\circ .
+\label{eq:lef}
+\end{equation}
+The mass and inertias are those of TP-1538: $m=9295.4$~kg, $I_{xx}=12\,875$, $I_{yy}=75\,674$, $I_{zz}=85\,552$ and $I_{xz}=1331.4$~kg\,m$^2$. The center of gravity is at $x_{cg}=0.25\bar c$, where the airframe is statically stable in pitch at small angles of attack~\cite{mt}.
+
+\subsection{Flight-condition grid}
+The grid has two altitudes, 5000 and 20\,000~ft, and three Mach numbers, 0.35, 0.50 and 0.60 (Table~\ref{tab:trim}). The aerodynamic data of TP-1538 do not depend on Mach number, so the compressibility effects of higher subsonic speeds are not in the model, and the grid is kept within Mach 0.6 for this reason. The dynamic pressure ranges from 4.0 to 21.3~kPa and the trim angle of attack from $1.1^\circ$ to $11.8^\circ$. All points are wings-level with $\gamma=0$, in the clean configuration with the speed brake retracted. Every criterion of Table~\ref{tab:criteria} is evaluated at every point and in both categories, because the F-16 can perform both kinds of flight phase over this range.
+
+\subsection{Trim}
+The trim problem is solved with the cost function of Stevens, Lewis and Johnson~\cite{slj} and sequential quadratic programming (\texttt{fmincon}). The unknowns are $\alpha$, $\theta$, $\delta_T$, $\delta_h$, $\delta_a$ and $\delta_r$, with $\beta=\phi=0$ fixed. The cost is the weighted sum of squares of $\dot V_T$, $\dot\alpha$, $\dot\beta$, $\dot p$, $\dot q$ and $\dot r$, and the flight-path angle is an equality constraint. The derivatives are read directly from the Simulink model, and the LEF is set to its scheduled value at each iteration.
+
+A converged optimizer is not by itself a valid trim, so each solution is checked in three independent ways (Table~\ref{tab:trim}). The residuals at the trim point are at most $9.3\times10^{-8}$~m/s$^2$ in $\dot V_T$ and $1.7\times10^{-7}$ rad/s or rad/s$^2$ in the angular derivatives. The controls are away from their limits: the stabilator is at least $17.4^\circ$ from its $\pm25^\circ$ stop, the throttle is below 33\,\%, so the afterburner (above 77\,\%) is never used, and the LEF is between $0.7^\circ$ and $16.9^\circ$. Finally, a 10~s simulation of the full nonlinear model with the controls held at trim changes $\alpha$ by at most $2.4\times10^{-6}$~deg and $V_T$ by at most $7\times10^{-5}$~m/s.
+
+The trim settings follow the expected trends. At each altitude the angle of attack and the nose-up stabilator decrease with speed. At 5000~ft the throttle increases with speed, while at 20\,000~ft FC4 needs more throttle than FC5, which indicates that at $11.8^\circ$ angle of attack it lies below the minimum-drag speed.
+
+\input{tables/trim.tex}
+
+\subsection{Linearization}
+The linear model $\Delta\dot{\mathbf x}=A\Delta\mathbf x+B\Delta\mathbf u$ in wind axes, with $\mathbf x=[V_T\ \alpha\ q\ \theta\ \beta\ p\ r\ \phi]^T$ and $\mathbf u=[\delta_T\ \delta_h\ \delta_a\ \delta_r]^T$, is obtained from the Simulink model by central differences with a step of $10^{-3}$ in every state and input~\cite{lec5}. Two models are formed at each point. In $A_{LEF}$ the flap follows the static form of its schedule (Eq.~\eqref{eq:lef} with the filter at steady state, which has unit gain) when $\alpha$ or $V_T$ is perturbed; this is how the aircraft flies, and all assessments use this model. In $A_{Fixed}$ the flap is held at its trim value; this model is used only to show the effect of the LEF on static stability. Since no point has the LEF on a stop, the two models differ at every point. The matrices of all points are stored in \texttt{FP4\_TrimLin.mat}.
+
+\section{Modal Characteristics}
+
+\subsection{Mode identification}
+The modes are identified from the eigenvectors of $A_{LEF}$. With $\Delta V_T$ scaled by $1/V_T$, so that all states are in rad or rad/s, the longitudinal share of an eigenvector is the fraction of its squared norm in the first four states. The four eigenvalues with the largest share are longitudinal: the pair with the larger magnitude is the short period and the other pair is the phugoid. Of the lateral-directional eigenvalues, the complex pair is the Dutch roll, the faster real root is the roll mode and the slower one is the spiral mode. In wings-level flight the longitudinal and lateral-directional states are decoupled, and the shares are exactly 1 and 0, so the assignment is unambiguous at every point. The code stops with an error if a pattern other than two longitudinal pairs, one lateral pair and two lateral real roots appears.
+
+Each mode is a distinct motion of the aircraft. The short period is a fast pitch oscillation in $\alpha$ and $q$ at nearly constant airspeed; its stiffness comes from $C_{m_\alpha}$, and its damping from the pitch damping and the lift-curve slope. The phugoid is a slow exchange between airspeed and altitude with little change in angle of attack, damped mainly by drag. The Dutch roll is a coupled yaw--roll oscillation: the directional stability $C_{n_\beta}$ turns the nose back into the wind, while the dihedral effect $C_{l_\beta}$ rolls the aircraft at the same time. The roll mode is the non-oscillatory decay of the roll rate, set by the roll damping. The spiral mode is a slow change of bank angle and heading with very little sideslip; it is stable here because the dihedral effect, which levels the wings, outweighs the directional stability, which tightens the turn. The short period, the Dutch roll and the roll mode shape the immediate response to the controls, and they are the modes for which MIL-F-8785C sets stricter Level~1 limits in Category~A than in Category~B.
+
+For a complex pair $\lambda=-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$, $\omega_n=|\lambda|$, $\zeta=-\operatorname{Re}\lambda/|\lambda|$ and $T=2\pi/|\operatorname{Im}\lambda|$. For a real root, $\tau=-1/\lambda$. The time to half amplitude is $t_{1/2}=\ln2/|\operatorname{Re}\lambda|$ for a stable mode~\cite{lec6}. The results are given in Table~\ref{tab:modes} and Fig.~\ref{fig:poles}. All modes are stable at every point.
+
+\input{tables/modes.tex}
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_Poles.png}
+\caption{Eigenvalues of the six linear models: fast modes (left) and slow modes (right).}
+\label{fig:poles}
+\end{figure}
+
+\subsection{Trends over the grid}
+The fast modes scale with the dynamic pressure, because the aerodynamic moments do. At each altitude, the short-period and Dutch-roll frequencies increase with speed (short period 2.03 to 3.15~rad/s at 5000~ft) and the roll-mode time constant decreases (0.48 to 0.24~s). At the same Mach number the 20\,000~ft points have about 55\,\% of the dynamic pressure of the 5000~ft points, so their fast modes are slower and the short period is less damped ($\zeta_{sp}=0.37$--$0.39$ at FC5 and FC6, against 0.47--0.48 at 5000~ft). The Dutch-roll damping is low everywhere, $\zeta_d=0.11$--$0.15$, and decreases with speed.
+
+FC4 (20\,000~ft, Mach 0.35) differs from the other points. Its dynamic pressure is the lowest (4.0~kPa) and its angle of attack the highest ($11.8^\circ$, with the LEF at $16.9^\circ$). Its short period is slow and heavily damped ($\omega_{sp}=0.79$~rad/s, $\zeta_{sp}=0.75$), and its roll mode is the slowest of the grid ($\tau_R=1.07$~s). The phugoid periods (57--90~s) and the spiral times to half amplitude (43--74~s) are long, as expected for a clean fighter at moderate speed.
+
+\subsection{Physics checks}
+The modal values are checked against the classical approximations~\cite{lec6,slj}. The two-degree-of-freedom short-period approximation, from the $\alpha$--$q$ block of $A$, reproduces $\omega_{sp}$ and $\zeta_{sp}$ within 1\,\% at every point, which confirms the identification. The Lanchester approximation of the phugoid, $\omega_p\approx\sqrt2\,g/V_T$, agrees within 7\,\% at five points, and the single-degree-of-freedom roll approximation, $\tau_R\approx-1/L_p$ with $L_p$ freed of the $I_{xz}$ coupling, within 10\,\% at the same five points.
+
+At FC4 the last two approximations fail: Lanchester gives 0.125~rad/s against 0.093~rad/s, and the roll approximation 0.81~s against 1.07~s. This is expected and does not indicate an error. The Lanchester approximation assumes negligible drag and a small angle of attack, and the roll approximation assumes that roll is uncoupled from yaw. Neither holds at $11.8^\circ$ angle of attack, where the stability axes are far from the body axes and the roll and yaw motions are strongly coupled.
+
+\section{Flying and Handling Qualities Assessment}
+
+\subsection{Static stability}
+The static derivatives are extracted from $A_{LEF}$: $C_{m_\alpha}=I_{yy}a_{32}/(\bar qS\bar c)$, and $C_{l_\beta}$ and $C_{n_\beta}$ from the $\beta$ column after the $I_{xz}$ coupling between the roll and yaw rows is removed~\cite{lec5}. The static margin is $-C_{m_\alpha}/C_{L_\alpha}$, with $C_{L_\alpha}\approx-mV_Ta_{22}/(\bar qS)$. Table~\ref{tab:static} gives the results together with the other inputs of the criteria.
+
+With the LEF on its schedule the airframe is statically stable in pitch at every point. The static margin is 9--10\,\% of $\bar c$ at five points, but only 1.6\,\% at FC4. The flap schedule contributes a large part of this stability: the flap deflects with $\alpha$, and its increment adds a nose-down moment that makes $C_{m_\alpha}$ more negative by 0.09--0.16~rad$^{-1}$. At five points this raises the static margin by about 3\,\% of $\bar c$. At FC4 it decides the sign: with the flap held fixed the static margin is $-2.5\,\%$ and the airframe is unstable.
+
+The lateral-directional derivatives have the stable signs, $C_{n_\beta}>0$ and $C_{l_\beta}<0$, at every point (M8, C3). The trim stabilator gradient $d\delta_h/dV_T$ is positive at every point, so more trailing-edge-down (nose-down) stabilator is needed to fly faster. Together with the stable phugoid, this is the stable speed-stability sense required by M4 and, in its stick-force form, by C2.
+
+\input{tables/static.tex}
+
+\subsection{Military specification}
+\emph{Short period (M1, M2).} The damping, $\zeta_{sp}=0.37$--$0.75$, is Level~1 in both categories, although FC5 and FC6 are only 7 and 10\,\% above the Category~A lower bound of 0.35. The frequency is assessed through $\mathrm{CAP}=\omega_{sp}^2/(n/\alpha)$, with $n/\alpha\approx-V_Ta_{22}/g$, the load-factor change per unit angle of attack. In the two-degree-of-freedom approximation
+\begin{equation}
+\omega_{sp}^2\approx a_{22}a_{33}-a_{23}a_{32},
+\label{eq:wsp}
+\end{equation}
+where the first term is due to damping and the second to the pitch stiffness $C_{m_\alpha}$. At five points the stiffness term supplies 78--87\,\% of $\omega_{sp}^2$, so CAP follows the static margin: both vary little, and CAP is between 0.42 and 0.48 rad/s$^2$/g, inside the Level~1 region of both categories (Fig.~\ref{fig:cap}). At FC4 the stiffness has almost disappeared, and the two terms contribute about equally (48\,\% from stiffness). CAP falls to 0.131~rad/s$^2$/g, and without the damping term it would be about half of that.
+
+This value is above the Category~B Level~1 boundary of 0.085, but below 0.16, the lower boundary that Levels~2 and~3 share in Category~A. The short-period frequency of FC4 therefore does not meet even Level~3 for air-to-air combat; at 0.79~rad/s it is also below the Category~A Level~1 floor of 1.0~rad/s. In flight the airplane would feel sluggish in pitch: the initial pitch acceleration, from which the pilot anticipates the response~\cite{bihrle}, is small compared with the load factor that finally develops.
+
+\emph{Phugoid and speed stability (M3, M4).} $\zeta_p=0.059$--$0.125\ge0.04$ at every point (Level~1), and the speed stability is in the stable sense.
+
+\emph{Dutch roll (M5).} The Dutch roll meets all three Category~B Level~1 requirements ($\zeta_d\ge0.08$, $\zeta_d\omega_{nd}\ge0.15$, $\omega_{nd}\ge0.4$) at every point. At FC2, FC3 and FC6, $\omega_{nd}^2|\phi/\beta|_d$ exceeds 20~(rad/s)$^2$ (Table~\ref{tab:static}), and the required $\zeta_d\omega_{nd}$ is raised by $0.014(\omega_{nd}^2|\phi/\beta|_d-20)$ to at most 0.25~rad/s; the actual values, 0.32--0.47~rad/s, still meet it. In Category~A the damping, 0.11--0.15, is below both Level~1 values, 0.4 for CO and 0.19 for the other phases, while it meets Level~2 ($\zeta_d\ge0.02$). The Dutch roll is therefore Level~2 for air-to-air combat at every point.
+
+\emph{Roll and spiral modes (M6, M7).} $\tau_R\le1.0$~s at every point except FC4, where $\tau_R=1.07$~s is Level~2 in Category~A; in Category~B all points are Level~1 ($\tau_R\le1.4$~s). The spiral mode is stable at every point, which meets Level~1 directly.
+
+\subsection{Civil specification (comparative)}
+All five CS-25 clauses are met at every point (Table~\ref{tab:assessment}). The aircraft can be trimmed with large control margins (C1) and has the stable sense of speed, directional and lateral stability (C2, C3). The short period has $\zeta_{sp}\ge0.37$, well above the 0.18 that corresponds to ``heavily damped'' (C4), and the Dutch roll is positively damped (C5).
+
+As a supplementary screen, the departure parameters of Weissman~\cite{weissman}, $C_{n_\beta,dyn}=C_{n_\beta}\cos\alpha-(I_{zz}/I_{xx})C_{l_\beta}\sin\alpha$ and $\mathrm{LCDP}=C_{n_\beta}-C_{l_\beta}C_{n_{\delta_a}}/C_{l_{\delta_a}}$, are both positive at every point, i.e., departure resistant (Fig.~\ref{fig:cap}). This is a design screen, not a requirement of either source.
+
+\input{tables/assessment.tex}
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_CAP_Weissman.png}
+\caption{Short-period damping and CAP against the MIL-F-8785C Level~1 regions (left); Weissman departure screen (right).}
+\label{fig:cap}
+\end{figure}
+
+\subsection{Comparison of the frameworks}
+The two frameworks lead to the same interpretation where they ask the same question. Both require static stability in pitch, direction and roll, and a well-damped short period, and both are met at every point.
+
+They differ in three ways. First, CS-25 asks only whether the Dutch roll is damped, while MIL-F-8785C asks how well: the same mode with $\zeta_d=0.11$--$0.15$ is ``positively damped'' for CS-25, Level~1 for Category~B and Level~2 for Category~A. Second, the military requirement depends on the task. The same airframe is Level~1 for cruise and Level~2 for combat, because precise tracking needs a better-damped Dutch roll than gradual maneuvering does. Third, CS-25 has no requirement on CAP and the roll-mode time constant, the two quantities that single out FC4, nor on the phugoid and the spiral mode. A transport airplane is not expected to fly the rapid, precise maneuvers for which these quantities matter, and CS-25 covers them only indirectly, through its controllability and handling tests. The CS-25 result should therefore not be read as ``the F-16 is better than Level~2''; the two frameworks measure different things.
+
+\section{Flight-Condition Map, Mach Sweep and Nonlinear Validation}
+
+\subsection{Flight-condition map}
+Table~\ref{tab:map} and Fig.~\ref{fig:map} give the worst MIL-F-8785C level at each point and the criterion that sets it. Where every criterion is Level~1, the criterion closest to its Level~1 boundary is given with its margin. The last column of Table~\ref{tab:map} lists the criteria that Category~A and CS-25 read differently.
+
+In Category~A the Dutch-roll damping limits every point to Level~2. At FC4 the limiting criterion is CAP, which does not meet Level~3, and the roll mode is also Level~2. Read with Table~II of the specification, the bare airframe would be acceptable for combat only in the service envelope at five points, and not acceptable at FC4. It needs a yaw damper over the whole grid and pitch augmentation at FC4; the flight control system of the real F-16 provides both. In Category~B every point is Level~1. The smallest margins are those of the roll-mode time constant at FC4 (24\,\%) and of the short-period damping at FC5 (25\,\%).
+
+\input{tables/map.tex}
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_FHQ_Map.png}
+\caption{Flight-condition assessment map: worst MIL-F-8785C level and limiting criterion in Category~A (left) and Category~B (right).}
+\label{fig:map}
+\end{figure}
+
+\subsection{Where the deficiencies begin}
+The map shows that FC4 is deficient but not where the deficiency starts. The trim, linearization and mode identification are therefore repeated between Mach 0.35 and 0.60 in steps of 0.025 at 5000~ft and 0.0125 at 20\,000~ft (Fig.~\ref{fig:sweep}). The three Category~A deficiencies behave differently.
+
+The Dutch-roll damping stays between 0.11 and 0.15 over the whole range, below both Level~1 values, so the need for a yaw damper does not depend on the flight condition. The roll-mode time constant grows smoothly as the speed decreases, and at 20\,000~ft it passes the 1.0~s boundary at Mach 0.364. At 5000~ft it stays below 0.5~s.
+
+CAP does not degrade gradually. At 20\,000~ft it is 0.48~rad/s$^2$/g at Mach 0.3875 and 0.070~rad/s$^2$/g at Mach 0.375, with no intermediate value. Between these two points the trim angle of attack passes $10^\circ$ (Mach 0.379), and the static margin drops from 10.7\,\% to 0.1\,\% of $\bar c$. The cause is in the aerodynamic data: at the trim stabilator setting, the pitching-moment curve of TP-1538 has a stable slope between $5^\circ$ and $10^\circ$ and an unstable one between $10^\circ$ and $15^\circ$ ($C_{m_\alpha}=-0.30$ and $+0.13$~rad$^{-1}$ with the flap fixed), and only the flap schedule keeps the airframe near neutral stability above $10^\circ$. At 5000~ft the angle of attack stays below $6.3^\circ$ and no such drop occurs.
+
+Two consequences follow. First, the most deficient condition is not FC4 but the range just above $10^\circ$ angle of attack. At Mach 0.375 the short period has split into two real roots ($-0.53$ and $-0.71$~s$^{-1}$), and CAP, computed from their product, is below the Category~B Level~1 boundary of 0.085 as well. The statement that Category~B is Level~1 thus holds at the six grid points but not at every speed between them. Second, the loss of pitch stiffness above $10^\circ$ is a property of the measured data, but its concentration at a single Mach number is not: the table has points every $5^\circ$ and is interpolated linearly, so $C_{m_\alpha}$ is a step function of $\alpha$. In the real airplane the same change would be spread over a range of angle of attack around $10^\circ$.
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_MachSweep.png}
+\caption{Mach sweep with the scheduled LEF: CAP, roll-mode time constant, Dutch-roll damping and static margin with the MIL-F-8785C boundaries. The curves of CAP and static margin are broken where the trim angle of attack passes $10^\circ$.}
+\label{fig:sweep}
+\end{figure}
+
+\subsection{Validation method}
+The linear predictions are validated with the nonlinear model at two conditions: FC2 (5000~ft, Mach 0.50), a well-behaved point with large Category~B margins, and FC4, the limiting grid point. Both models are given the same small inputs: a $0.2^\circ$ stabilator doublet for the short period, a $2^\circ$ rudder doublet for the Dutch roll and a $-0.5^\circ$ aileron pulse for the roll response. The linear simulation includes first-order surface actuators with the time constant of the nonlinear model, so that the two responses differ only by the linearization. The Dutch-roll frequency and damping are estimated from $\beta$ by the logarithmic decrement, with the same method applied to both responses.
+
+An aileron input excites the roll, Dutch-roll and spiral modes together and cannot isolate the roll-mode time constant. This is checked with a fourth test, in which the simulation starts from an initial state along the roll-mode eigenvector with $p_0=2$~deg/s and the controls at trim. The linear response is then exactly $p_0e^{\lambda_Rt}$, and the time for $p$ to fall to $p_0/e$ in the nonlinear response is compared with $\tau_R$. In all tests the LEF stays away from its stops ($2.9^\circ$--$3.2^\circ$ at FC2, $16.7^\circ$--$16.9^\circ$ at FC4).
+
+\subsection{Validation results}
+The results are given in Table~\ref{tab:validation} and Figs.~\ref{fig:val_resp} and~\ref{fig:val_roll}. The rms difference between the nonlinear and linear pitch rates is at most 0.4\,\% of the peak at both points, and at FC4 the response is visibly slow and heavily damped, as predicted. For the roll rate after the aileron pulse it is 0.2\,\% at FC2 and 0.5\,\% at FC4. At FC4 the roll response is clearly not first-order, because the Dutch roll appears in $p$ through the large $|\phi/\beta|_d$ and the high angle of attack.
+
+The Dutch-roll frequencies of both responses equal the eigenvalue frequencies, and their damping ratios agree with each other to three decimals. The logarithmic decrement differs from the eigenvalue damping by 4\,\% at FC2 and 10\,\% at FC4, for the linear and nonlinear responses alike. The difference therefore comes from the estimation method, since $\beta$ also contains small roll and spiral contributions, and not from the linearization.
+
+From the eigenvector initial condition the nonlinear model gives $\tau_R=0.301$~s at FC2 and 1.070~s at FC4, against 0.301 and 1.067~s from the eigenvalues. The Level~2 roll mode of FC4 is thus a property of the nonlinear model and not an artifact of the linearization. The agreement is local: at FC4 the tests stay above $10^\circ$ angle of attack, on one side of the change in pitch stiffness described in Sec.~VI.B.
+
+\input{tables/validation.tex}
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_Val_Responses.png}
+\caption{Responses to a $0.2^\circ$ stabilator doublet (left), a $2^\circ$ rudder doublet (center) and a $-0.5^\circ$ aileron pulse (right) at FC2 (top) and FC4 (bottom): nonlinear model and linear model with actuators.}
+\label{fig:val_resp}
+\end{figure}
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_Val_RollMode.png}
+\caption{Roll-mode response from an initial state along the roll-mode eigenvector ($p_0=2$~deg/s, controls at trim) at FC2 and FC4.}
+\label{fig:val_roll}
+\end{figure}
+
+\section{Limitations}
+The results describe the bare airframe. The real F-16 flies with a fly-by-wire flight control system, and MIL-F-8785C applies to the airplane as flown, including its augmentation. The levels found here show which augmentation the airframe needs, not the flying qualities of the operational aircraft. Since the model has no stick or feel system either, the stick-force gradient of CS 25.173 and the controls-free requirements are evaluated only through the sign of a derivative or trim gradient.
+
+The aerodynamic data do not depend on Mach number and are interpolated linearly between table points. Compressibility effects are therefore absent, and the values of CAP and static margin close to $10^\circ$ angle of attack depend on the $5^\circ$ spacing of the table. One configuration, mass and center of gravity were studied; the static margin, and with it CAP, would change directly with the center of gravity. Finally, $n/\alpha\approx-V_Ta_{22}/g$ neglects the thrust and drag contributions to the normal force. Since $n/\alpha>3.6$~g/rad at every grid point, the frequency floors of MIL-F-8785C Fig.~1 that apply at small $n/\alpha$ do not govern.
+
+The nonlinear validation covers the short period, the Dutch roll and the roll mode, on which the levels depend. The phugoid and the spiral mode, which are Level~1 at every point and have periods or half-amplitude times of about one minute, were not tested separately.
+
+\section{Conclusions}
+The flying qualities of the bare F-16 airframe, with the leading-edge flap on its schedule, were assessed at six wings-level conditions between Mach 0.35 and 0.60 against MIL-F-8785C and, as a comparison only, CS-25 Subpart B. All five principal modes are stable at every condition, and the airframe is statically stable, with a static margin of 9--10\,\% of $\bar c$ at five conditions and 1.6\,\% at 20\,000~ft and Mach 0.35. At that condition the stability comes entirely from the flap schedule.
+
+For climb and cruise all six conditions are Level~1. For air-to-air combat the Dutch-roll damping allows no better than Level~2 at any condition, so the airframe needs a yaw damper over the whole range. At 20\,000~ft and Mach 0.35 the roll mode is also Level~2, and the control anticipation parameter, 0.131~rad/s$^2$/g, does not meet even Level~3.
+
+The Mach sweep shows that this last deficiency does not develop gradually. It appears when the trim angle of attack exceeds $10^\circ$, below Mach 0.38 at 20\,000~ft, where the pitching-moment data lose their stable slope. It is deepest just above $10^\circ$, where the short period splits into two real roots and the control anticipation parameter falls below the cruise boundary as well. A grid of a few points can therefore miss the worst condition, and an assessment of this kind should be supported by a finer sweep in angle of attack.
+
+CS-25 is satisfied at all six conditions. The two frameworks agree on static stability and short-period damping, and differ on the Dutch roll, for which CS-25 asks only positive damping, and on the control anticipation parameter and the roll mode, for which it has no requirement. The difference comes from what each framework asks, not from the aircraft.
+
+The nonlinear simulations confirm the linear predictions at a well-behaved and at the limiting grid condition. The rms difference of the responses is about 0.5\,\% of the peak or less, and the roll-mode time constants agree within 0.3\,\%.
+
+\begin{thebibliography}{99}
+\bibitem{cooper} Cooper, G. E., and Harper, R. P., Jr., ``The Use of Pilot Rating in the Evaluation of Aircraft Handling Qualities,'' NASA TN D-5153, April 1969.
+\bibitem{mitchell} Mitchell, D. G., Doman, D. B., Key, D. L., Klyde, D. H., Leggett, D. B., Moorhouse, D. J., Mason, D. H., Raney, D. L., and Schmidt, D. K., ``Evolution, Revolution, and Challenges of Handling Qualities,'' \emph{Journal of Guidance, Control, and Dynamics}, Vol. 27, No. 1, 2004, pp. 12--28.
+\bibitem{mil8785c} ``Military Specification: Flying Qualities of Piloted Airplanes,'' MIL-F-8785C, U.S. Department of Defense, Nov. 1980.
+\bibitem{moorhouse} Moorhouse, D. J., and Woodcock, R. J., ``Background Information and User Guide for MIL-F-8785C, Military Specification -- Flying Qualities of Piloted Airplanes,'' AFWAL-TR-81-3109, U.S. Air Force Wright Aeronautical Laboratories, July 1982.
+\bibitem{bihrle} Bihrle, W., Jr., ``A Handling Qualities Theory for Precise Flight Path Control,'' AFFDL-TR-65-198, U.S. Air Force Flight Dynamics Laboratory, 1966.
+\bibitem{cs25} ``Certification Specifications and Acceptable Means of Compliance for Large Aeroplanes (CS-25),'' Amendment 27, Subpart B -- Flight, European Union Aviation Safety Agency, Cologne, Germany, Dec. 2021.
+\bibitem{far25} ``Airworthiness Standards: Transport Category Airplanes,'' Title 14, Code of Federal Regulations, Part 25, Subpart B -- Flight, Federal Aviation Administration.
+\bibitem{ac257d} ``Flight Test Guide for Certification of Transport Category Airplanes,'' Advisory Circular 25-7D, Federal Aviation Administration, May 2018.
+\bibitem{tp1538} Nguyen, L. T., Ogburn, M. E., Gilbert, W. P., Kibler, K. S., Brown, P. W., and Deal, P. L., ``Simulator Study of Stall/Post-Stall Characteristics of a Fighter Airplane With Relaxed Longitudinal Static Stability,'' NASA TP-1538, 1979.
+\bibitem{mt} Gelturan, D., Oskay, E., S\"ur\"uc\"u, E., and Alku, B., ``Nonlinear Simulink Model, Trim, Linearization and Stability Analysis of an F-16 Aircraft,'' UUM 523E Midterm Project report, Group 2, Istanbul Technical University, Nov. 2026.
+\bibitem{mil1797} ``Flying Qualities of Piloted Aircraft,'' MIL-STD-1797A, U.S. Department of Defense, Jan. 1990.
+\bibitem{slj} Stevens, B. L., Lewis, F. L., and Johnson, E. N., \emph{Aircraft Control and Simulation: Dynamics, Controls Design, and Autonomous Systems}, 3rd ed., John Wiley \& Sons, Hoboken, NJ, 2016.
+\bibitem{lec5} ``Lecture 5 -- Linearization of Equations of Motion,'' UUM 523E lecture notes, Istanbul Technical University, Fall 2026--2027.
+\bibitem{lec6} ``Lecture 6 -- Longitudinal and Lateral-Directional Dynamics,'' UUM 523E lecture notes, Istanbul Technical University, Fall 2026--2027.
+\bibitem{weissman} Weissman, R., ``Status of Design Criteria for Predicting Departure Characteristics and Spin Susceptibility,'' \emph{Journal of Aircraft}, Vol. 12, No. 12, 1975, pp. 989--993.
+\end{thebibliography}
+
+\end{document}

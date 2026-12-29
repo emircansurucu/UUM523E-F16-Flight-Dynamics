@@ -13,10 +13,11 @@
 %  Çalıştırma:  >> run_HW2
 
 here = fileparts(mfilename('fullpath'));
-run(fullfile(here, 'init_F16.m'));
+addpath(fullfile(here, 'lib'), fullfile(here, 'model'));
+run(fullfile(here, 'lib', 'init_F16.m'));
 groupNo = 2;
 figDir  = fullfile(here, 'figures');
-load_system(fullfile(here, 'F16_6DOF.slx'));
+load_system(fullfile(here, 'model', 'F16_6DOF.slx'));
 % Model API'sine durum vektörü dizi olarak verildiği için çıkan uyarıyı kapat
 warning('off', 'Simulink:Engine:InitStatesInArrayFormatShouldBeAvoided');
 d2r = pi/180;  r2d = 180/pi;
@@ -103,7 +104,7 @@ for j = 1:3
 end
 
 %% 3. Sonuç dosyası
-resFile = fullfile(here, sprintf('HW2_Group%d.mat', groupNo));
+resFile = fullfile(here, 'results', sprintf('HW2_Group%d.mat', groupNo));
 save(resFile, 'TrimResults', 'A_Body', 'B_Body', 'A_Wind', 'B_Wind');
 fprintf('\nKaydedildi: %s\n', resFile);
 

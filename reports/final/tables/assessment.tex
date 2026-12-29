@@ -1,0 +1,33 @@
+% Written by fp4_modes_fq.m - do not edit by hand
+\begin{table}[hbt!]
+\caption{\label{tab:assessment} Comparative assessment over the six flight conditions (bare airframe with the LEF schedule, controls fixed); L1--L3: MIL-F-8785C levels}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}l p{2.5cm} p{2.75cm} p{2.35cm} l X@{}}
+\toprule
+ID & Quantity & Range over grid & Cat.~A (CO) & Cat.~B & Engineering interpretation \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{MIL-F-8785C (direct)}} \\
+M1 & $\zeta_{sp}$ & $0.37$--$0.75$ & L1 (all) & L1 (all) & Pitch oscillations die out quickly; the Cat.~A margin is small at FC5 and FC6 \\
+M2 & CAP [rad/s$^2$/g] & $0.131$--$0.483$ & L1; Level 3 not met at FC4 & L1 (all) & Pitch response matches the load factor it commands, except at FC4, where it is sluggish \\
+M3 & $\zeta_{p}$ & $0.059$--$0.125$ & L1 (all) & L1 (all) & Slow, damped speed oscillation; little pilot attention needed \\
+M4 & $d\delta_h/dV_T$ [deg/(m/s)] & $0.020$--$0.068$ & \multicolumn{2}{l}{Met (all)} & Nose-down control is needed to fly faster; position gradient, not force \\
+M5 & $\zeta_d$ & $0.108$--$0.150$ & L2 (all) & L1 (all) & Enough for cruise; in tracking the yaw--roll oscillation adds workload. Yaw damper needed \\
+M6 & $\tau_R$ [s] & $0.24$--$1.07$ & L1; L2 at FC4 & L1 (all) & Roll rate builds up quickly, except at FC4 \\
+M7 & Spiral $t_{1/2}$ [s] & $43$--$74$ & L1 (all) & L1 (all) & Stable: the bank angle does not diverge \\
+M8 & $C_{n_\beta}$; $C_{l_\beta}$ [rad$^{-1}$] & $0.207$--$0.220$; $-0.172$--$-0.095$ & \multicolumn{2}{l}{Met (all)} & Directionally stable, positive effective dihedral \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{CS-25 Subpart B (comparative, non-binding)}} \\
+C1 & Trim residual; $\delta_h$ margin & $\le 1.7\times10^{-7}$; $\ge17.4^\circ$ & \multicolumn{2}{l}{Met (all)} & Trimmable with large control margin \\
+C2 & $d\delta_h/dV_T$; $C_{m_\alpha}$ & as M4; $-0.392$--$-0.062$ & \multicolumn{2}{l}{Stable sense (all)} & Sign only: the stick-force gradient of 25.173(c) cannot be evaluated \\
+C3 & $C_{n_\beta}$; $C_{l_\beta}$ & as M8 & \multicolumn{2}{l}{Met (all)} & Same finding as M8 \\
+C4 & $\zeta_{sp}$ & as M1 & \multicolumn{2}{l}{Met (all)} & Heavily damped in the AC 25-7D reading ($\zeta_{sp}\ge0.18$) \\
+C5 & $\zeta_d$ & as M5 & \multicolumn{2}{l}{Met (all)} & Any positive damping is enough, so the finding of M5 does not appear \\
+-- & CAP, phugoid, roll, spiral & -- & \multicolumn{2}{l}{No requirement} & The FC4 findings of M2 and M6 have no civil counterpart \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Supplementary: departure screening}} \\
+W & $C_{n_\beta,dyn}$; LCDP & $0.232$--$0.436$; $0.235$--$0.239$ & \multicolumn{2}{l}{Region A (all)} & Departure resistant near trim; design screen, not a requirement \\
+\bottomrule
+\end{tabularx}
+\end{table}

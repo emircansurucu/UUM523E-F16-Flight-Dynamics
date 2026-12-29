@@ -1,0 +1,33 @@
+% Turkce ceviri: tables/assessment.tex
+\begin{table}[hbt!]
+\caption{\label{tab:assessment} Altı uçuş koşulunda karşılaştırmalı değerlendirme (LEF tarifeli çıplak uçak, kumandalar sabit); L1--L3: MIL-F-8785C seviyeleri}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}l p{2.5cm} p{2.75cm} p{2.35cm} l X@{}}
+\toprule
+ID & Büyüklük & Izgaradaki aralık & Kat.~A (CO) & Kat.~B & Mühendislik yorumu \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{MIL-F-8785C (doğrudan)}} \\
+M1 & $\zeta_{sp}$ & $0.37$--$0.75$ & L1 (tümü) & L1 (tümü) & Yunuslama salınımları çabuk söner; FC5 ve FC6'da Kat.~A payı küçüktür \\
+M2 & CAP [rad/s$^2$/g] & $0.131$--$0.483$ & L1; FC4'te Level 3 sağlanmıyor & L1 (tümü) & Yunuslama yanıtı komut ettiği yük faktörüyle uyumludur; FC4'te ise ağırdır \\
+M3 & $\zeta_{p}$ & $0.059$--$0.125$ & L1 (tümü) & L1 (tümü) & Yavaş, sönümlü hız salınımı; pilotun az dikkatini gerektirir \\
+M4 & $d\delta_h/dV_T$ [deg/(m/s)] & $0.020$--$0.068$ & \multicolumn{2}{l}{Sağlanıyor (tümü)} & Daha hızlı uçmak için burun aşağı kumanda gerekir; konum eğimidir, kuvvet değil \\
+M5 & $\zeta_d$ & $0.108$--$0.150$ & L2 (tümü) & L1 (tümü) & Seyir için yeterli; takipte yaw--roll salınımı iş yükünü artırır. Yaw damper gerekir \\
+M6 & $\tau_R$ [s] & $0.24$--$1.07$ & L1; FC4'te L2 & L1 (tümü) & Yuvarlanma hızı FC4 dışında çabuk oluşur \\
+M7 & Spiral $t_{1/2}$ [s] & $43$--$74$ & L1 (tümü) & L1 (tümü) & Kararlı: yatış açısı ıraksamaz \\
+M8 & $C_{n_\beta}$; $C_{l_\beta}$ [rad$^{-1}$] & $0.207$--$0.220$; $-0.172$--$-0.095$ & \multicolumn{2}{l}{Sağlanıyor (tümü)} & Yönde kararlı, etkin dihedral pozitif \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{CS-25 Subpart B (karşılaştırmalı, bağlayıcı değil)}} \\
+C1 & Trim artığı; $\delta_h$ payı & $\le 1.7\times10^{-7}$; $\ge17.4^\circ$ & \multicolumn{2}{l}{Sağlanıyor (tümü)} & Geniş kumanda payıyla trimlenebilir \\
+C2 & $d\delta_h/dV_T$; $C_{m_\alpha}$ & M4'teki gibi; $-0.392$--$-0.062$ & \multicolumn{2}{l}{Kararlı yönde (tümü)} & Yalnızca işaret: 25.173(c)'nin kol kuvveti eğimi değerlendirilemez \\
+C3 & $C_{n_\beta}$; $C_{l_\beta}$ & M8'deki gibi & \multicolumn{2}{l}{Sağlanıyor (tümü)} & M8 ile aynı bulgu \\
+C4 & $\zeta_{sp}$ & M1'deki gibi & \multicolumn{2}{l}{Sağlanıyor (tümü)} & AC 25-7D yorumuna göre kuvvetli sönümlü ($\zeta_{sp}\ge0.18$) \\
+C5 & $\zeta_d$ & M5'teki gibi & \multicolumn{2}{l}{Sağlanıyor (tümü)} & Herhangi bir pozitif sönüm yeterlidir; M5'in bulgusu burada görünmez \\
+-- & CAP, phugoid, roll, spiral & -- & \multicolumn{2}{l}{Gereksinim yok} & M2 ve M6'nın FC4 bulgularının sivil karşılığı yoktur \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Ek: departure taraması}} \\
+W & $C_{n_\beta,dyn}$; LCDP & $0.232$--$0.436$; $0.235$--$0.239$ & \multicolumn{2}{l}{Bölge A (tümü)} & Trim yakınında departure'a dirençli; tasarım taraması, gereksinim değil \\
+\bottomrule
+\end{tabularx}
+\end{table}

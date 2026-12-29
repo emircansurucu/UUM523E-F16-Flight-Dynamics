@@ -1,0 +1,283 @@
+% UUM 523E Final Projesi raporu, Grup 2 - okuma amacli Turkce ceviri (teslim edilmez)
+% new-aiaa.cls ile derlenir; sekiller ../final/figures/, tablolar tables/ klasorundedir.
+% Tablolar reports/final/tables/ dosyalarinin cevirisidir; run_FP bunlari guncellemez.
+\documentclass[conf]{new-aiaa}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable,tabularx}
+\setlength\LTleft{0pt}
+\graphicspath{{../final/figures/}{figures/}}
+\makeatletter
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{hidelinks}}{}}
+\makeatother
+\AtBeginDocument{\renewcommand{\tablename}{Tablo}\renewcommand{\figurename}{Şekil}\renewcommand{\refname}{Kaynaklar}}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em  % Ingilizce heceleme Turkceye uymaz
+
+\title{F-16'nın Uçuş ve İdare Niteliklerinin MIL-F-8785C ve CS-25'e Göre Değerlendirilmesi}
+
+\author{Dilan Gelturan, Emirhan Oskay, Emircan S\"ur\"uc\"u ve Berat Alku\footnote{Yüksek lisans öğrencileri, Uçak ve Uzay Bilimleri Fakültesi; UUM 523E Advanced Flight Dynamics, Grup 2.}}
+\affil{İstanbul Teknik Üniversitesi, 34469 Maslak, İstanbul, Türkiye}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+F-16'nın uçuş nitelikleri, altı düz uçuş koşulundan oluşan bir ızgarada (5000 ve 20\,000~ft, Mach 0.35--0.60) doğrusal olmayan altı serbestlik dereceli bir modelle değerlendirilmiştir. MIL-F-8785C doğrudan, sivil şartname CS-25 Subpart B ise yalnızca bağlayıcı olmayan bir karşılaştırma olarak uygulanmıştır. Her koşul, hücum kenarı flabı tarifesini izlerken trimlenip doğrusallaştırılmış ve beş temel mod ölçütlerle karşılaştırılmıştır. Tırmanma ve seyir için (Kategori~B) altı koşulun hepsi Level~1'dir. Hava muharebesi için (Kategori~A) Dutch roll sönümü, $\zeta_d=0.11$--$0.15$, çıplak uçağı her yerde Level~2 ile sınırlar. 20\,000~ft ve Mach 0.35'te control anticipation parameter Level~3'ü bile sağlamaz. Bir Mach taraması, bu eksikliğin trim hücum açısının $10^\circ$'yi geçtiği yerde (Mach 0.38) aniden başladığını gösterir; çünkü statik marj orada \%10.7'den neredeyse sıfıra düşer. Eksiklik ızgara noktalarının arasında en derindir. CS-25 bütün koşullarda sağlanır, çünkü Dutch roll için yalnızca pozitif sönüm ister; control anticipation parameter ve roll modu için bir gereksinimi yoktur. İki koşuldaki doğrusal olmayan benzetimlerde doğrusal modellerden rms fark, tepe yanıtın yaklaşık \%0.5'i veya daha azıdır.
+\end{abstract}
+
+\section*{Semboller}
+
+{\renewcommand\arraystretch{1.0}
+\noindent\begin{longtable*}{@{}l @{\quad=\quad} l@{}}
+$A$, $B$; $a_{ij}$ & doğrusal modelin durum ve giriş matrisleri; $A$'nın $(i,j)$ elemanı \\
+$b$, $\bar c$, $S$ & kanat açıklığı, ortalama aerodinamik veter, kanat alanı; m, m, m$^2$ \\
+CAP & control anticipation parameter, $\omega_{sp}^2/(n/\alpha)$, rad/s$^2$/g \\
+$C_{l_\beta}$, $C_{n_\beta}$, $C_{m_\alpha}$ & yuvarlanma, sapma ve yunuslama momenti türevleri, rad$^{-1}$ \\
+$C_{L_\alpha}$ & taşıma eğrisi eğimi, rad$^{-1}$ \\
+$C_{n_\beta,dyn}$, LCDP & dinamik yön kararlılığı ve lateral control divergence parameter \\
+$g$ & yerçekimi ivmesi, m/s$^2$ \\
+$h$, $M$ & irtifa, ft; Mach sayısı \\
+$I_{xx}$, $I_{yy}$, $I_{zz}$, $I_{xz}$ & atalet momentleri ve çarpım ataleti, kg\,m$^2$ \\
+$m$ & kütle, kg \\
+$n/\alpha$ & birim hücum açısı başına kalıcı normal yük faktörü, g/rad \\
+$p$, $q$, $r$ & gövde ekseni yuvarlanma, yunuslama ve sapma hızları, rad/s \\
+$\bar q$ & dinamik basınç, Pa \\
+$T$, $T_2$, $t_{1/2}$ & periyot; iki katına ve yarıya inme süreleri, s \\
+$V_T$ & gerçek hava hızı, m/s \\
+$x_{cg}$ & ağırlık merkezi konumu, $\bar c$ oranı \\
+$\alpha$, $\beta$ & hücum açısı ve yana kayış açısı, rad \\
+$\delta_T$; $\delta_h$, $\delta_a$, $\delta_r$, $\delta_{lef}$ & gaz, \%; stabilatör, aileron, rudder ve hücum kenarı flabı açıları, deg \\
+$\lambda$, $\zeta$, $\omega_n$ & özdeğer (s$^{-1}$), sönüm oranı, doğal frekans (rad/s) \\
+$\tau_R$ & roll modu zaman sabiti, s \\
+$\phi$, $\theta$ & yatış ve yunuslama açıları, rad \\
+$|\phi/\beta|_d$ & Dutch roll'da yatış açısı genliğinin yana kayış genliğine oranı \\
+\multicolumn{2}{@{}l}{\emph{Alt indisler}}\\
+$sp$, $p$, $d$ & short period, phugoid, Dutch roll \\
+\end{longtable*}}
+\setcounter{table}{0}
+
+\section{Giriş}
+
+\lettrine{U}{çuş} ve idare nitelikleri, bir pilotun uçağı bir görev boyunca ne kadar kolay ve hassas uçurabildiğini anlatır. Pilotun kendi değerlendirmesi Cooper--Harper ölçeğiyle kaydedilir~\cite{cooper}. Tasarım aşamasında, henüz bir pilot uçağı uçuramadan önce, bu değerlendirmenin yerini hesaplanabilen büyüklükler üzerindeki gereksinimler alır: salınımlı modların sönümü ve frekansı, gerçel modların zaman sabitleri ve statik kararlılık. Bu gereksinimlerin nasıl geliştiği ve nerede yetersiz kaldığı Mitchell ve diğerleri tarafından incelenmiştir~\cite{mitchell}.
+
+Gereksinimler, onları kimin yazdığına bağlıdır. Askerî şartname MIL-F-8785C~\cite{mil8785c} her mod için sayısal sınırlar verir; bu sınırlar üç seviyeye ayrılmıştır ve uçak sınıfına ve uçuş fazına bağlıdır. Sınırların arkasındaki verileri Moorhouse ve Woodcock belgelemiştir~\cite{moorhouse}. Boylamsal ölçütlerinden biri olan control anticipation parameter (CAP), pilotun hissettiği ilk yunuslama ivmesini yük faktöründeki son değişimle ilişkilendiren Bihrle'ye~\cite{bihrle} dayanır. Nakliye uçakları için sivil şartnameler olan CS-25~\cite{cs25} ve 14 CFR Part 25~\cite{far25} çoğunlukla nitel gereksinimler verir; bunlar FAA AC 25-7D~\cite{ac257d} gibi kılavuzlarla yorumlanır. İki tür belge normalde farklı uçaklara uygulanır; ikisini aynı dinamiğe uygulamak, her birinin gerçekte ne istediğini gösterir.
+
+Bu rapor ikisini de tek bir uçağa, doğrusal olmayan aerodinamik verileri herkese açık olan F-16'ya~\cite{tp1538} uygular. Öngörülen uçuş niteliklerinin uçuş koşuluyla nasıl değiştiğini ve iki çerçevenin aynı dinamik davranışı nasıl değerlendirdiğini sorar. Üç katkısı vardır. Birincisi, sekiz MIL-F-8785C ölçütü ve beş CS-25 maddesi aynı altı doğrusal modelden değerlendirilir; böylece sonuçtaki her fark analizden değil gereksinimden gelir. İkincisi, ızgara noktaları arasındaki bir Mach taraması eksikliklerin nerede başladığını bulur ve en ağır olanının aerodinamik sebebini gösterir. Üçüncüsü, doğrusal öngörüler iyi davranan bir ızgara noktasında ve en eksik ızgara noktasında doğrusal olmayan modelle kontrol edilir. Bu değerlendirme bir mühendislik karşılaştırmasıdır, sertifikasyon çalışması değildir: MIL-F-8785C doğrudan uygulanır, çünkü F-16 onun kapsamındaki bir Class~IV uçaktır; CS-25 ise yalnızca karşılaştırma olarak uygulanır. CS-25'e uygunluk veya uygunsuzluk hakkında hiçbir iddiada bulunulmaz.
+
+Bölüm~II ölçütleri seçer ve uygulanabilirliklerini belirtir. Bölüm~III uçuş koşullarını tanımlar, trim ve doğrusallaştırma sonuçlarını verir. Bölüm~IV modları tanımlar, Bölüm~V ölçütleri uygular ve çerçeveleri karşılaştırır, Bölüm~VI uçuş koşulu haritasını, Mach taramasını ve doğrusal olmayan doğrulamayı verir. Model, trim kodu ve doğrusallaştırma grubun önceki çalışmasına aittir~\cite{mt}. \texttt{run\_FP.m} betiği, değiştirilmemiş Simulink modeli \texttt{F16\_6DOF.slx}'i (MATLAB R2023a) çalıştırır ve Tablo~\ref{tab:criteria} dışındaki bütün şekil ve tabloları yazar. Aksi belirtilmedikçe birimler SI, açılar radyandır.
+
+\section{Değerlendirme Çerçevesi}
+
+\subsection{Kaynaklar ve uygulanabilirlikleri}
+MIL-F-8785C~\cite{mil8785c} pilotlu askerî uçakları kapsar. F-16, yüksek manevra kabiliyetli uçaklar olan Class~IV'e girer. Uçuş fazları Kategori~A (hava muharebesi, CO, gibi hızlı manevra ve hassas takip), Kategori~B (tırmanma ve seyir gibi yumuşak manevralar) ve Kategori~C (yaklaşma ve iniş gibi son fazlar) olarak gruplanır. Sınırlar üç seviye için verilir: Level~1 görev için açıkça yeterlidir; Level~2, pilot iş yükünde bir miktar artış veya görev etkinliğinde bir miktar kayıpla yeterlidir; Level~3'te uçak hâlâ güvenle kontrol edilebilir. Hangi seviyenin gerektiği uçağın nerede uçtuğuna bağlıdır. Arızasız bir uçak için Madde 3.1.10.1 ve Table~II, görevin uçulduğu Operational Flight Envelope içinde Level~1, daha geniş olan Service Flight Envelope içinde Level~2 ister. Bu yüzden Level~2 sonucu, koşul o uçuş fazının operasyonel zarfına aitse bir eksikliktir; Level~3'ün altındaki bir sonuç ise her yerde eksikliktir. MIL-F-8785C'nin yerini MIL-STD-1797A~\cite{mil1797} almıştır, ama sınırlarını doğrudan verdiği için burada MIL-F-8785C kullanılmıştır.
+
+CS-25 Subpart B~\cite{cs25} büyük uçakların sertifikasyonu için uçuş gereksinimlerini verir; 14 CFR Part 25, Subpart B~\cite{far25} aynı madde numaralarına ve neredeyse aynı metne sahiptir. Kararlılık gereksinimleri çoğunlukla niteldir: uçak trimlenebilir olmalı ve hız, yön ve yatışta statik kararlı olmalı; short period'u ``heavily damped'' (kuvvetli sönümlü), Dutch roll'u ``positively damped'' (pozitif sönümlü) olmalıdır. AC 25-7D~\cite{ac257d} (\S7.4.1.1.2), genliği yaklaşık iki çevrimde onda bire inen bir short period'u kuvvetli sönümlü kabul eder. İkinci mertebe bir mod için bu, $\exp\!\big(-4\pi\zeta/\sqrt{1-\zeta^2}\big)\le0.1$, yani $\zeta_{sp}\ge0.18$ demektir; burada kullanılan değer budur.
+
+\subsection{Seçilen ölçütler}
+Tablo~\ref{tab:criteria}, sekiz MIL-F-8785C ölçütünü (M1--M8) ve beş CS-25 maddesini (C1--C5), her biri için kullanılan model büyüklüğünü ve kullanımın doğrudan mı karşılaştırmalı mı olduğunu listeler. Seçim, beş temel modu ve modelin değerlendirebildiği statik kararlılık ve trim gereksinimlerini kapsar. Kategori~A hava muharebesi olarak alınmıştır; Kategori~C ise yaklaşma veya iniş konfigürasyonu incelenmediği için ızgaranın dışındadır.
+
+Modelde uçuş kontrol sistemi ve kumanda kolu veya his (feel) sistemi yoktur. Bu yüzden değerlendirilen şey, hücum kenarı flabı (LEF) tarifesini izleyen ve kumandaları sabit tutulan çıplak uçaktır. Kol kuvveti ve serbest kumanda davranışı gereksinimleri yalnızca ilgili kararlılık türevinin veya trim eğiminin işaretiyle değerlendirilir.
+
+Dutch roll için MIL-F-8785C Table~VI, Kategori~A'da Class~IV'e iki Level~1 satırı verir: muharebe ve yer taarruzu için $\zeta_d\ge0.4$ ve $\omega_{nd}\ge1.0$ rad/s, diğer fazlar için $\zeta_d\ge0.19$ ve $\zeta_d\omega_{nd}\ge0.35$ rad/s. Muharebe satırı kullanılmıştır; Bölüm~V'te bulunan seviyeler iki satırla da aynıdır.
+
+\input{tables/criteria_matrix.tex}
+
+\section{Uçuş Koşulları, Trim ve Doğrusallaştırma}
+
+\subsection{Model}
+Kullanılan doğrusal olmayan Simulink modelinde~\cite{mt} düz ve dönmeyen Dünya üzerinde rijit cisim hareket denklemleri, Stevens, Lewis ve Johnson'ın standart atmosferi~\cite{slj}, tablolarıyla birlikte TP-1538 aerodinamik katsayı toplamı, güç gecikmeli motor, hız ve konum limitli birinci mertebe yüzey eyleyicileri ($\tau=0.0495$~s) ve LEF tarifesi vardır:
+\begin{equation}
+\delta_{lef}=1.38\,\frac{2s+7.25}{s+7.25}\,\alpha-9.05\,\frac{\bar q}{p_s}+1.45 \quad [\mathrm{deg}],\qquad 0\le\delta_{lef}\le25^\circ .
+\label{eq:lef}
+\end{equation}
+Kütle ve ataletler TP-1538'inkilerdir: $m=9295.4$~kg, $I_{xx}=12\,875$, $I_{yy}=75\,674$, $I_{zz}=85\,552$ ve $I_{xz}=1331.4$~kg\,m$^2$. Ağırlık merkezi $x_{cg}=0.25\bar c$'dedir; uçak burada küçük hücum açılarında yunuslamada statik kararlıdır~\cite{mt}.
+
+\subsection{Uçuş koşulu ızgarası}
+Izgarada iki irtifa, 5000 ve 20\,000~ft, ve üç Mach sayısı, 0.35, 0.50 ve 0.60, vardır (Tablo~\ref{tab:trim}). TP-1538'in aerodinamik verileri Mach sayısına bağlı değildir; yani daha yüksek subsonik hızlardaki sıkıştırılabilirlik etkileri modelde yoktur ve ızgara bu yüzden Mach 0.6 içinde tutulmuştur. Dinamik basınç 4.0 ile 21.3~kPa, trim hücum açısı $1.1^\circ$ ile $11.8^\circ$ arasındadır. Bütün noktalarda kanatlar yatay ve $\gamma=0$'dır; konfigürasyon temiz, hava freni kapalıdır. Tablo~\ref{tab:criteria}'deki her ölçüt her noktada ve iki kategoride de değerlendirilir, çünkü F-16 bu aralıkta iki tür uçuş fazını da uçabilir.
+
+\subsection{Trim}
+Trim problemi, Stevens, Lewis ve Johnson'ın maliyet fonksiyonu~\cite{slj} ve sequential quadratic programming (\texttt{fmincon}) ile çözülür. Bilinmeyenler $\alpha$, $\theta$, $\delta_T$, $\delta_h$, $\delta_a$ ve $\delta_r$'dir; $\beta=\phi=0$ sabittir. Maliyet $\dot V_T$, $\dot\alpha$, $\dot\beta$, $\dot p$, $\dot q$ ve $\dot r$'nin ağırlıklı kareler toplamıdır, uçuş yolu açısı ise eşitlik kısıtıdır. Türevler doğrudan Simulink modelinden okunur ve LEF her iterasyonda tarifedeki değerine ayarlanır.
+
+Yakınsamış bir optimizasyon tek başına geçerli bir trim değildir; bu yüzden her çözüm üç bağımsız yolla kontrol edilir (Tablo~\ref{tab:trim}). Trim noktasındaki artıklar $\dot V_T$ için en fazla $9.3\times10^{-8}$~m/s$^2$, açısal türevler için en fazla $1.7\times10^{-7}$ rad/s veya rad/s$^2$'dir. Kumandalar limitlerinden uzaktır: stabilatör $\pm25^\circ$ sınırından en az $17.4^\circ$ uzaktadır; gaz \%33'ün altındadır, yani art yakıcı (\%77'nin üstü) hiç kullanılmaz; LEF $0.7^\circ$ ile $16.9^\circ$ arasındadır. Son olarak, kumandalar trimde tutularak yapılan 10~s'lik tam doğrusal olmayan benzetim $\alpha$'yı en fazla $2.4\times10^{-6}$~deg, $V_T$'yi en fazla $7\times10^{-5}$~m/s değiştirir.
+
+Trim değerleri beklenen eğilimleri izler. Her irtifada hücum açısı ve burun yukarı stabilatör, hız arttıkça azalır. 5000~ft'te gaz, hız arttıkça artar; 20\,000~ft'te ise FC4, FC5'ten daha fazla gaz ister. Bu, FC4'ün $11.8^\circ$ hücum açısında minimum sürükleme hızının altında kaldığını gösterir.
+
+\input{tables/trim.tex}
+
+\subsection{Doğrusallaştırma}
+Rüzgâr eksenlerindeki doğrusal model $\Delta\dot{\mathbf x}=A\Delta\mathbf x+B\Delta\mathbf u$, $\mathbf x=[V_T\ \alpha\ q\ \theta\ \beta\ p\ r\ \phi]^T$ ve $\mathbf u=[\delta_T\ \delta_h\ \delta_a\ \delta_r]^T$ ile, Simulink modelinden her durum ve girişte $10^{-3}$ adımlı merkezi farklarla elde edilir~\cite{lec5}. Her noktada iki model kurulur. $A_{LEF}$'te $\alpha$ veya $V_T$ değiştirildiğinde flap, tarifesinin statik hâlini izler (birim kazançlı olan filtresi kalıcı durumda alınmış Denklem~\eqref{eq:lef}); uçak böyle uçar ve bütün değerlendirmeler bu modeli kullanır. $A_{Fixed}$'de flap trim değerinde tutulur; bu model yalnızca LEF'in statik kararlılığa etkisini göstermek için kullanılır. Hiçbir noktada LEF sınırında olmadığı için iki model her noktada farklıdır. Bütün noktaların matrisleri \texttt{FP4\_TrimLin.mat} dosyasında saklanır.
+
+\section{Mod Özellikleri}
+
+\subsection{Modların tanımlanması}
+Modlar $A_{LEF}$'in özvektörlerinden tanımlanır. Bütün durumlar rad veya rad/s olsun diye $\Delta V_T$, $1/V_T$ ile ölçeklenir; bir özvektörün boylamsal payı, kare normunun ilk dört durumdaki oranıdır. Payı en büyük dört özdeğer boylamsaldır: büyüklüğü daha büyük olan çift short period, diğer çift phugoid'dir. Yanal-yön özdeğerlerinden kompleks çift Dutch roll, hızlı gerçel kök roll modu, yavaş olan spiral moddur. Kanatlar yatay uçuşta boylamsal ve yanal-yön durumları ayrıktır ve paylar tam olarak 1 ve 0'dır; yani atama her noktada kesindir. İki boylamsal çift, bir yanal çift ve iki yanal gerçel kökten farklı bir desen çıkarsa kod hata vererek durur.
+
+Her mod uçağın ayrı bir hareketidir. Short period, neredeyse sabit hızda $\alpha$ ve $q$'da hızlı bir yunuslama salınımıdır; katılığı $C_{m_\alpha}$'dan, sönümü yunuslama sönümünden ve taşıma eğrisi eğiminden gelir. Phugoid, hücum açısı az değişirken hız ile irtifa arasındaki yavaş bir alışveriştir ve esas olarak sürüklemeyle sönümlenir. Dutch roll bağlaşık bir yaw--roll salınımıdır: yön kararlılığı $C_{n_\beta}$ burnu rüzgâra geri döndürürken dihedral etkisi $C_{l_\beta}$ aynı anda uçağı yatırır. Roll modu, yuvarlanma hızının salınımsız sönmesidir ve roll sönümü belirler. Spiral mod, çok az yana kayışla yatış açısının ve başın yavaş değişimidir; burada kararlıdır, çünkü kanatları düzelten dihedral etkisi, dönüşü sıkılaştıran yön kararlılığından baskındır. Short period, Dutch roll ve roll modu kumandalara verilen ilk yanıtı belirler ve MIL-F-8785C'nin Kategori~A'da Kategori~B'den daha sıkı Level~1 sınırı koyduğu modlar bunlardır.
+
+Kompleks bir çift $\lambda=-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$ için $\omega_n=|\lambda|$, $\zeta=-\operatorname{Re}\lambda/|\lambda|$ ve $T=2\pi/|\operatorname{Im}\lambda|$'dır. Gerçel bir kök için $\tau=-1/\lambda$'dır. Kararlı bir mod için yarı genlik süresi $t_{1/2}=\ln2/|\operatorname{Re}\lambda|$'dır~\cite{lec6}. Sonuçlar Tablo~\ref{tab:modes} ve Şekil~\ref{fig:poles}'de verilmiştir. Bütün modlar her noktada kararlıdır.
+
+\input{tables/modes.tex}
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_Poles.png}
+\caption{Altı doğrusal modelin özdeğerleri: hızlı modlar (sol) ve yavaş modlar (sağ).}
+\label{fig:poles}
+\end{figure}
+
+\subsection{Izgara boyunca eğilimler}
+Hızlı modlar dinamik basınçla ölçeklenir, çünkü aerodinamik momentler de öyledir. Her irtifada short period ve Dutch roll frekansları hız arttıkça yükselir (short period 5000~ft'te 2.03'ten 3.15~rad/s'ye), roll modu zaman sabiti azalır (0.48'den 0.24~s'ye). Aynı Mach sayısında 20\,000~ft noktalarının dinamik basıncı 5000~ft noktalarınınkinin yaklaşık \%55'idir; bu yüzden hızlı modları daha yavaş, short period'ları daha az sönümlüdür (FC5 ve FC6'da $\zeta_{sp}=0.37$--$0.39$, 5000~ft'te 0.47--0.48). Dutch roll sönümü her yerde düşüktür, $\zeta_d=0.11$--$0.15$, ve hız arttıkça azalır.
+
+FC4 (20\,000~ft, Mach 0.35) diğer noktalardan farklıdır. Dinamik basıncı en düşük (4.0~kPa), hücum açısı en yüksektir ($11.8^\circ$; LEF $16.9^\circ$'dedir). Short period'u yavaş ve kuvvetli sönümlüdür ($\omega_{sp}=0.79$~rad/s, $\zeta_{sp}=0.75$); roll modu ızgaranın en yavaşıdır ($\tau_R=1.07$~s). Phugoid periyotları (57--90~s) ve spiral yarı genlik süreleri (43--74~s), orta hızdaki temiz bir savaş uçağından beklendiği gibi uzundur.
+
+\subsection{Fizik kontrolleri}
+Mod değerleri klasik yaklaşımlarla kontrol edilir~\cite{lec6,slj}. $A$'nın $\alpha$--$q$ bloğundan gelen iki serbestlik dereceli short period yaklaşımı, $\omega_{sp}$ ve $\zeta_{sp}$'yi her noktada \%1 içinde verir; bu, tanımlamayı doğrular. Phugoid için Lanchester yaklaşımı, $\omega_p\approx\sqrt2\,g/V_T$, beş noktada \%7 içinde; $L_p$'si $I_{xz}$ bağlaşımından arındırılmış tek serbestlik dereceli roll yaklaşımı, $\tau_R\approx-1/L_p$, aynı beş noktada \%10 içinde uyar.
+
+FC4'te son iki yaklaşım tutmaz: Lanchester 0.125~rad/s verir, gerçek değer 0.093~rad/s'dir; roll yaklaşımı 0.81~s verir, gerçek değer 1.07~s'dir. Bu beklenen bir durumdur ve bir hata göstermez. Lanchester yaklaşımı ihmal edilebilir sürükleme ve küçük hücum açısı, roll yaklaşımı ise roll'un yaw'dan ayrık olduğunu varsayar. $11.8^\circ$ hücum açısında ikisi de geçerli değildir: kararlılık eksenleri gövde eksenlerinden uzaktır ve roll ile yaw hareketleri güçlü biçimde bağlaşıktır.
+
+\section{Uçuş ve İdare Nitelikleri Değerlendirmesi}
+
+\subsection{Statik kararlılık}
+Statik türevler $A_{LEF}$'ten çıkarılır: $C_{m_\alpha}=I_{yy}a_{32}/(\bar qS\bar c)$; $C_{l_\beta}$ ve $C_{n_\beta}$ ise roll ve yaw satırları arasındaki $I_{xz}$ bağlaşımı kaldırıldıktan sonra $\beta$ sütunundan bulunur~\cite{lec5}. Statik marj $-C_{m_\alpha}/C_{L_\alpha}$'dır; $C_{L_\alpha}\approx-mV_Ta_{22}/(\bar qS)$ alınır. Tablo~\ref{tab:static} sonuçları ölçütlerin diğer girdileriyle birlikte verir.
+
+LEF tarifesini izlerken uçak her noktada yunuslamada statik kararlıdır. Statik marj beş noktada $\bar c$'nin \%9--10'u, FC4'te ise yalnızca \%1.6'sıdır. Bu kararlılığın büyük bir kısmını flap tarifesi sağlar: flap $\alpha$ ile birlikte açılır ve katkısı, $C_{m_\alpha}$'yı 0.09--0.16~rad$^{-1}$ daha negatif yapan bir burun aşağı moment ekler. Beş noktada bu, statik marjı $\bar c$'nin yaklaşık \%3'ü kadar artırır. FC4'te ise işareti belirler: flap sabit tutulursa statik marj $-$\%2.5'tir ve uçak kararsızdır.
+
+Yanal-yön türevleri her noktada kararlı işarettedir: $C_{n_\beta}>0$ ve $C_{l_\beta}<0$ (M8, C3). Trim stabilatör eğimi $d\delta_h/dV_T$ her noktada pozitiftir; yani daha hızlı uçmak için daha fazla firar kenarı aşağı (burun aşağı) stabilatör gerekir. Kararlı phugoid ile birlikte bu, M4'ün ve kol kuvveti biçimiyle C2'nin istediği kararlı hız kararlılığı yönüdür.
+
+\input{tables/static.tex}
+
+\subsection{Askerî şartname}
+\emph{Short period (M1, M2).} Sönüm, $\zeta_{sp}=0.37$--$0.75$, iki kategoride de Level~1'dir; ama FC5 ve FC6, Kategori~A alt sınırı olan 0.35'in yalnızca \%7 ve \%10 üstündedir. Frekans $\mathrm{CAP}=\omega_{sp}^2/(n/\alpha)$ ile değerlendirilir; $n/\alpha\approx-V_Ta_{22}/g$, birim hücum açısı başına yük faktörü değişimidir. İki serbestlik dereceli yaklaşımda
+\begin{equation}
+\omega_{sp}^2\approx a_{22}a_{33}-a_{23}a_{32}
+\label{eq:wsp}
+\end{equation}
+olur; ilk terim sönümden, ikincisi yunuslama katılığı $C_{m_\alpha}$'dan gelir. Beş noktada katılık terimi $\omega_{sp}^2$'nin \%78--87'sini sağlar; bu yüzden CAP statik marjı izler: ikisi de az değişir ve CAP 0.42 ile 0.48 rad/s$^2$/g arasında, iki kategorinin de Level~1 bölgesindedir (Şekil~\ref{fig:cap}). FC4'te katılık neredeyse yok olmuştur ve iki terim yaklaşık eşit katkı yapar (\%48'i katılıktan). CAP 0.131~rad/s$^2$/g'ye düşer; sönüm terimi olmasaydı bunun yaklaşık yarısı olurdu.
+
+Bu değer Kategori~B Level~1 sınırı olan 0.085'in üstünde, ama Kategori~A'da Level~2 ve~3'ün paylaştığı alt sınır olan 0.16'nın altındadır. Bu yüzden FC4'ün short period frekansı hava muharebesi için Level~3'ü bile sağlamaz; 0.79~rad/s ile Kategori~A Level~1 taban değeri olan 1.0~rad/s'nin de altındadır. Uçuşta uçak yunuslamada ağır hissedilir: pilotun yanıtı önceden kestirdiği ilk yunuslama ivmesi~\cite{bihrle}, sonunda oluşan yük faktörüne göre küçüktür.
+
+\emph{Phugoid ve hız kararlılığı (M3, M4).} Her noktada $\zeta_p=0.059$--$0.125\ge0.04$'tür (Level~1) ve hız kararlılığı kararlı yöndedir.
+
+\emph{Dutch roll (M5).} Dutch roll, Kategori~B'nin üç Level~1 gereksinimini de ($\zeta_d\ge0.08$, $\zeta_d\omega_{nd}\ge0.15$, $\omega_{nd}\ge0.4$) her noktada sağlar. FC2, FC3 ve FC6'da $\omega_{nd}^2|\phi/\beta|_d$, 20~(rad/s)$^2$'yi aşar (Tablo~\ref{tab:static}) ve gerekli $\zeta_d\omega_{nd}$, $0.014(\omega_{nd}^2|\phi/\beta|_d-20)$ kadar yükselerek en fazla 0.25~rad/s olur; gerçek değerler, 0.32--0.47~rad/s, bunu yine sağlar. Kategori~A'da sönüm, 0.11--0.15, iki Level~1 değerinin de altındadır (CO için 0.4, diğer fazlar için 0.19), Level~2'yi ($\zeta_d\ge0.02$) ise sağlar. Bu yüzden Dutch roll hava muharebesi için her noktada Level~2'dir.
+
+\emph{Roll ve spiral modlar (M6, M7).} FC4 dışında her noktada $\tau_R\le1.0$~s'dir; FC4'te $\tau_R=1.07$~s, Kategori~A'da Level~2'dir. Kategori~B'de bütün noktalar Level~1'dir ($\tau_R\le1.4$~s). Spiral mod her noktada kararlıdır ve bu Level~1'i doğrudan sağlar.
+
+\subsection{Sivil şartname (karşılaştırmalı)}
+Beş CS-25 maddesinin hepsi her noktada sağlanır (Tablo~\ref{tab:assessment}). Uçak geniş kumanda paylarıyla trimlenebilir (C1) ve hız, yön ve yanal kararlılığı kararlı yöndedir (C2, C3). Short period'da $\zeta_{sp}\ge0.37$'dir; bu, ``kuvvetli sönümlü''ye karşılık gelen 0.18'in çok üstündedir (C4). Dutch roll pozitif sönümlüdür (C5).
+
+Ek bir tarama olarak Weissman'ın departure (kontrolden çıkma) parametreleri~\cite{weissman}, $C_{n_\beta,dyn}=C_{n_\beta}\cos\alpha-(I_{zz}/I_{xx})C_{l_\beta}\sin\alpha$ ve $\mathrm{LCDP}=C_{n_\beta}-C_{l_\beta}C_{n_{\delta_a}}/C_{l_{\delta_a}}$, her noktada pozitiftir; yani uçak departure'a dirençlidir (Şekil~\ref{fig:cap}). Bu bir tasarım taramasıdır, iki kaynağın da gereksinimi değildir.
+
+\input{tables/assessment.tex}
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_CAP_Weissman.png}
+\caption{MIL-F-8785C Level~1 bölgeleriyle short period sönümü ve CAP (sol); Weissman departure taraması (sağ).}
+\label{fig:cap}
+\end{figure}
+
+\subsection{Çerçevelerin karşılaştırması}
+İki çerçeve, aynı soruyu sordukları yerde aynı yoruma varır. İkisi de yunuslama, yön ve yatışta statik kararlılık ve iyi sönümlü bir short period ister ve ikisi de her noktada sağlanır.
+
+Üç bakımdan ayrılırlar. Birincisi, CS-25 yalnızca Dutch roll'un sönümlü olup olmadığını sorar, MIL-F-8785C ise ne kadar iyi sönümlü olduğunu: $\zeta_d=0.11$--$0.15$ olan aynı mod CS-25 için ``pozitif sönümlü'', Kategori~B için Level~1, Kategori~A için Level~2'dir. İkincisi, askerî gereksinim göreve bağlıdır. Aynı uçak seyir için Level~1, muharebe için Level~2'dir, çünkü hassas takip yumuşak manevradan daha iyi sönümlü bir Dutch roll gerektirir. Üçüncüsü, CS-25'in FC4'ü ayıran iki büyüklük olan CAP ve roll modu zaman sabiti için gereksinimi yoktur; phugoid ve spiral mod için de yoktur. Bir nakliye uçağından bu büyüklüklerin önemli olduğu hızlı ve hassas manevraları yapması beklenmez ve CS-25 bunları yalnızca dolaylı olarak, kontrol edilebilirlik ve idare testleriyle kapsar. Bu yüzden CS-25 sonucu ``F-16, Level~2'den daha iyidir'' diye okunmamalıdır; iki çerçeve farklı şeyleri ölçer.
+
+\section{Uçuş Koşulu Haritası, Mach Taraması ve Doğrusal Olmayan Doğrulama}
+
+\subsection{Uçuş koşulu haritası}
+Tablo~\ref{tab:map} ve Şekil~\ref{fig:map}, her noktadaki en kötü MIL-F-8785C seviyesini ve onu belirleyen ölçütü verir. Her ölçütün Level~1 olduğu yerde, Level~1 sınırına en yakın ölçüt payıyla birlikte verilir. Tablo~\ref{tab:map}'nın son sütunu, Kategori~A ile CS-25'in farklı okuduğu ölçütleri listeler.
+
+Kategori~A'da Dutch roll sönümü her noktayı Level~2 ile sınırlar. FC4'te sınırlayıcı ölçüt, Level~3'ü sağlamayan CAP'tir; roll modu da Level~2'dir. Şartnamenin Table~II'siyle birlikte okunduğunda, çıplak uçak muharebe için beş noktada yalnızca service zarfında kabul edilebilir, FC4'te ise kabul edilemez. Bütün ızgarada bir yaw damper'a, FC4'te ise yunuslama desteğine (pitch augmentation) ihtiyacı vardır; gerçek F-16'nın uçuş kontrol sistemi ikisini de sağlar. Kategori~B'de her nokta Level~1'dir. En küçük paylar, FC4'teki roll modu zaman sabitinin (\%24) ve FC5'teki short period sönümünün (\%25) paylarıdır.
+
+\input{tables/map.tex}
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_FHQ_Map.png}
+\caption{Uçuş koşulu değerlendirme haritası: Kategori~A (sol) ve Kategori~B'de (sağ) en kötü MIL-F-8785C seviyesi ve sınırlayıcı ölçüt.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Eksiklikler nerede başlıyor}
+Harita FC4'ün eksik olduğunu gösterir, ama eksikliğin nerede başladığını göstermez. Bu yüzden trim, doğrusallaştırma ve mod tanımlama, Mach 0.35 ile 0.60 arasında 5000~ft'te 0.025, 20\,000~ft'te 0.0125 adımlarla tekrarlanmıştır (Şekil~\ref{fig:sweep}). Kategori~A'daki üç eksiklik farklı davranır.
+
+Dutch roll sönümü bütün aralıkta 0.11 ile 0.15 arasında, iki Level~1 değerinin de altında kalır; yani yaw damper ihtiyacı uçuş koşuluna bağlı değildir. Roll modu zaman sabiti hız azaldıkça yumuşak biçimde artar ve 20\,000~ft'te 1.0~s sınırını Mach 0.364'te geçer. 5000~ft'te 0.5~s'nin altında kalır.
+
+CAP ise kademeli bozulmaz. 20\,000~ft'te Mach 0.3875'te 0.48~rad/s$^2$/g, Mach 0.375'te 0.070~rad/s$^2$/g'dir; arada bir değer yoktur. Bu iki nokta arasında trim hücum açısı $10^\circ$'yi geçer (Mach 0.379) ve statik marj $\bar c$'nin \%10.7'sinden \%0.1'ine düşer. Sebep aerodinamik veridedir: trimdeki stabilatör açısında TP-1538'in yunuslama momenti eğrisi $5^\circ$ ile $10^\circ$ arasında kararlı, $10^\circ$ ile $15^\circ$ arasında kararsız bir eğime sahiptir (flap sabitken $C_{m_\alpha}=-0.30$ ve $+0.13$~rad$^{-1}$) ve $10^\circ$'nin üstünde uçağı nötr kararlılığın yakınında tutan yalnızca flap tarifesidir. 5000~ft'te hücum açısı $6.3^\circ$'nin altında kalır ve böyle bir düşüş olmaz.
+
+Bundan iki sonuç çıkar. Birincisi, en eksik koşul FC4 değil, $10^\circ$ hücum açısının hemen üstündeki aralıktır. Mach 0.375'te short period iki gerçel köke ayrılmıştır ($-0.53$ ve $-0.71$~s$^{-1}$) ve bunların çarpımından hesaplanan CAP, Kategori~B Level~1 sınırı olan 0.085'in de altındadır. Yani Kategori~B'nin Level~1 olduğu ifadesi altı ızgara noktasında geçerlidir, aralarındaki her hızda değil. İkincisi, $10^\circ$'nin üstünde yunuslama katılığının kaybı ölçülen verinin bir özelliğidir, ama tek bir Mach sayısında toplanması değildir: tabloda her $5^\circ$'de bir nokta vardır ve arası doğrusal interpolasyonla doldurulur, bu yüzden $C_{m_\alpha}$, $\alpha$'nın basamak fonksiyonudur. Gerçek uçakta aynı değişim $10^\circ$ civarında bir hücum açısı aralığına yayılırdı.
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_MachSweep.png}
+\caption{Tarifeli LEF ile Mach taraması: MIL-F-8785C sınırlarıyla CAP, roll modu zaman sabiti, Dutch roll sönümü ve statik marj. CAP ve statik marj eğrileri, trim hücum açısının $10^\circ$'yi geçtiği yerde kesiktir.}
+\label{fig:sweep}
+\end{figure}
+
+\subsection{Doğrulama yöntemi}
+Doğrusal öngörüler iki koşulda doğrusal olmayan modelle doğrulanır: geniş Kategori~B paylarıyla iyi davranan bir nokta olan FC2 (5000~ft, Mach 0.50) ve sınırlayıcı ızgara noktası FC4. İki modele de aynı küçük girişler verilir: short period için $0.2^\circ$ stabilatör doublet'i, Dutch roll için $2^\circ$ rudder doublet'i ve roll yanıtı için $-0.5^\circ$ aileron darbesi. Doğrusal benzetim, doğrusal olmayan modelin zaman sabitine sahip birinci mertebe yüzey eyleyicilerini içerir; böylece iki yanıt yalnızca doğrusallaştırma bakımından farklıdır. Dutch roll frekansı ve sönümü, iki yanıta da aynı yöntem uygulanarak $\beta$'dan logaritmik azalmayla kestirilir.
+
+Bir aileron girişi roll, Dutch roll ve spiral modlarını birlikte uyarır ve roll modu zaman sabitini ayırt edemez. Bu, benzetimin $p_0=2$~deg/s ile roll modu özvektörü boyunca bir başlangıç durumundan ve kumandalar trimdeyken başladığı dördüncü bir testle kontrol edilir. O zaman doğrusal yanıt tam olarak $p_0e^{\lambda_Rt}$'dir ve doğrusal olmayan yanıtta $p$'nin $p_0/e$'ye düşme süresi $\tau_R$ ile karşılaştırılır. Bütün testlerde LEF sınırlarından uzak kalır (FC2'de $2.9^\circ$--$3.2^\circ$, FC4'te $16.7^\circ$--$16.9^\circ$).
+
+\subsection{Doğrulama sonuçları}
+Sonuçlar Tablo~\ref{tab:validation} ile Şekil~\ref{fig:val_resp} ve~\ref{fig:val_roll}'da verilmiştir. Doğrusal olmayan ve doğrusal yunuslama hızları arasındaki rms fark iki noktada da tepe değerin en fazla \%0.4'üdür ve FC4'te yanıt, öngörüldüğü gibi, gözle görülür biçimde yavaş ve kuvvetli sönümlüdür. Aileron darbesinden sonraki yuvarlanma hızı için bu fark FC2'de \%0.2, FC4'te \%0.5'tir. FC4'te roll yanıtı açıkça birinci mertebe değildir, çünkü büyük $|\phi/\beta|_d$ ve yüksek hücum açısı nedeniyle Dutch roll $p$'de de görünür.
+
+İki yanıtın Dutch roll frekansları özdeğer frekanslarına eşittir ve sönüm oranları birbiriyle üç ondalık basamağa kadar uyuşur. Logaritmik azalma, özdeğer sönümünden FC2'de \%4, FC4'te \%10 farklıdır; bu, doğrusal ve doğrusal olmayan yanıtlar için aynıdır. Demek ki fark doğrusallaştırmadan değil kestirim yönteminden gelir, çünkü $\beta$'da küçük roll ve spiral katkıları da vardır.
+
+Özvektör başlangıç koşulundan doğrusal olmayan model FC2'de $\tau_R=0.301$~s, FC4'te 1.070~s verir; özdeğerlerden gelen değerler 0.301 ve 1.067~s'dir. Yani FC4'ün Level~2 roll modu doğrusal olmayan modelin bir özelliğidir, doğrusallaştırmanın yan ürünü değildir. Bu uyum yereldir: FC4'teki testler $10^\circ$ hücum açısının üstünde, Bölüm~VI.B'de anlatılan yunuslama katılığı değişiminin tek tarafında kalır.
+
+\input{tables/validation.tex}
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_Val_Responses.png}
+\caption{FC2 (üst) ve FC4'te (alt) $0.2^\circ$ stabilatör doublet'ine (sol), $2^\circ$ rudder doublet'ine (orta) ve $-0.5^\circ$ aileron darbesine (sağ) yanıtlar: doğrusal olmayan model ve eyleyicili doğrusal model.}
+\label{fig:val_resp}
+\end{figure}
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=\textwidth]{FP4_Val_RollMode.png}
+\caption{FC2 ve FC4'te roll modu özvektörü boyunca bir başlangıç durumundan roll modu yanıtı ($p_0=2$~deg/s, kumandalar trimde).}
+\label{fig:val_roll}
+\end{figure}
+
+\section{Sınırlamalar}
+Sonuçlar çıplak uçağı anlatır. Gerçek F-16 fly-by-wire uçuş kontrol sistemiyle uçar ve MIL-F-8785C, uçağa bu destek dâhil, uçtuğu hâliyle uygulanır. Burada bulunan seviyeler uçağın hangi desteğe ihtiyaç duyduğunu gösterir, operasyonel uçağın uçuş niteliklerini değil. Modelde kumanda kolu veya his sistemi de olmadığı için CS 25.173'ün kol kuvveti eğimi ve serbest kumanda gereksinimleri yalnızca bir türevin veya trim eğiminin işaretiyle değerlendirilir.
+
+Aerodinamik veriler Mach sayısına bağlı değildir ve tablo noktaları arasında doğrusal interpolasyon yapılır. Bu yüzden sıkıştırılabilirlik etkileri yoktur ve $10^\circ$ hücum açısı yakınındaki CAP ve statik marj değerleri tablonun $5^\circ$ aralığına bağlıdır. Tek bir konfigürasyon, kütle ve ağırlık merkezi incelenmiştir; statik marj ve onunla birlikte CAP, ağırlık merkeziyle doğrudan değişir. Son olarak $n/\alpha\approx-V_Ta_{22}/g$, itki ve sürüklemenin normal kuvvete katkılarını ihmal eder. Her ızgara noktasında $n/\alpha>3.6$~g/rad olduğundan, MIL-F-8785C Fig.~1'in küçük $n/\alpha$'da geçerli olan frekans tabanları belirleyici değildir.
+
+Doğrusal olmayan doğrulama, seviyelerin bağlı olduğu short period, Dutch roll ve roll modunu kapsar. Her noktada Level~1 olan ve periyotları veya yarı genlik süreleri yaklaşık bir dakika olan phugoid ve spiral mod ayrıca test edilmemiştir.
+
+\section{Sonuçlar}
+Hücum kenarı flabı tarifesini izleyen çıplak F-16'nın uçuş nitelikleri, Mach 0.35 ile 0.60 arasındaki altı düz uçuş koşulunda MIL-F-8785C'ye ve yalnızca karşılaştırma olarak CS-25 Subpart B'ye göre değerlendirilmiştir. Beş temel modun hepsi her koşulda kararlıdır. Uçak statik kararlıdır; statik marj beş koşulda $\bar c$'nin \%9--10'u, 20\,000~ft ve Mach 0.35'te \%1.6'sıdır. Bu koşulda kararlılık tamamen flap tarifesinden gelir.
+
+Tırmanma ve seyir için altı koşulun hepsi Level~1'dir. Hava muharebesi için Dutch roll sönümü hiçbir koşulda Level~2'den iyisine izin vermez; bu yüzden uçağın bütün aralıkta bir yaw damper'a ihtiyacı vardır. 20\,000~ft ve Mach 0.35'te roll modu da Level~2'dir ve control anticipation parameter, 0.131~rad/s$^2$/g, Level~3'ü bile sağlamaz.
+
+Mach taraması bu son eksikliğin kademeli gelişmediğini gösterir. Eksiklik, trim hücum açısı $10^\circ$'yi aştığında, yani 20\,000~ft'te Mach 0.38'in altında, yunuslama momenti verisinin kararlı eğimini kaybettiği yerde ortaya çıkar. En derin olduğu yer $10^\circ$'nin hemen üstüdür; orada short period iki gerçel köke ayrılır ve control anticipation parameter seyir sınırının da altına iner. Demek ki birkaç noktalı bir ızgara en kötü koşulu kaçırabilir ve bu tür bir değerlendirme hücum açısında daha sık bir taramayla desteklenmelidir.
+
+CS-25 altı koşulun hepsinde sağlanır. İki çerçeve statik kararlılıkta ve short period sönümünde uyuşur; CS-25'in yalnızca pozitif sönüm istediği Dutch roll'da ve hiçbir gereksiniminin olmadığı control anticipation parameter ile roll modunda ayrılır. Fark uçaktan değil, her çerçevenin ne istediğinden gelir.
+
+Doğrusal olmayan benzetimler, iyi davranan ve sınırlayıcı ızgara koşulunda doğrusal öngörüleri doğrular. Yanıtların rms farkı tepe değerin yaklaşık \%0.5'i veya daha azdır ve roll modu zaman sabitleri \%0.3 içinde uyuşur.
+
+\begin{thebibliography}{99}
+\bibitem{cooper} Cooper, G. E., and Harper, R. P., Jr., ``The Use of Pilot Rating in the Evaluation of Aircraft Handling Qualities,'' NASA TN D-5153, April 1969.
+\bibitem{mitchell} Mitchell, D. G., Doman, D. B., Key, D. L., Klyde, D. H., Leggett, D. B., Moorhouse, D. J., Mason, D. H., Raney, D. L., and Schmidt, D. K., ``Evolution, Revolution, and Challenges of Handling Qualities,'' \emph{Journal of Guidance, Control, and Dynamics}, Vol. 27, No. 1, 2004, pp. 12--28.
+\bibitem{mil8785c} ``Military Specification: Flying Qualities of Piloted Airplanes,'' MIL-F-8785C, U.S. Department of Defense, Nov. 1980.
+\bibitem{moorhouse} Moorhouse, D. J., and Woodcock, R. J., ``Background Information and User Guide for MIL-F-8785C, Military Specification -- Flying Qualities of Piloted Airplanes,'' AFWAL-TR-81-3109, U.S. Air Force Wright Aeronautical Laboratories, July 1982.
+\bibitem{bihrle} Bihrle, W., Jr., ``A Handling Qualities Theory for Precise Flight Path Control,'' AFFDL-TR-65-198, U.S. Air Force Flight Dynamics Laboratory, 1966.
+\bibitem{cs25} ``Certification Specifications and Acceptable Means of Compliance for Large Aeroplanes (CS-25),'' Amendment 27, Subpart B -- Flight, European Union Aviation Safety Agency, Cologne, Germany, Dec. 2021.
+\bibitem{far25} ``Airworthiness Standards: Transport Category Airplanes,'' Title 14, Code of Federal Regulations, Part 25, Subpart B -- Flight, Federal Aviation Administration.
+\bibitem{ac257d} ``Flight Test Guide for Certification of Transport Category Airplanes,'' Advisory Circular 25-7D, Federal Aviation Administration, May 2018.
+\bibitem{tp1538} Nguyen, L. T., Ogburn, M. E., Gilbert, W. P., Kibler, K. S., Brown, P. W., and Deal, P. L., ``Simulator Study of Stall/Post-Stall Characteristics of a Fighter Airplane With Relaxed Longitudinal Static Stability,'' NASA TP-1538, 1979.
+\bibitem{mt} Gelturan, D., Oskay, E., S\"ur\"uc\"u, E., and Alku, B., ``Nonlinear Simulink Model, Trim, Linearization and Stability Analysis of an F-16 Aircraft,'' UUM 523E Midterm Project report, Group 2, Istanbul Technical University, Nov. 2026.
+\bibitem{mil1797} ``Flying Qualities of Piloted Aircraft,'' MIL-STD-1797A, U.S. Department of Defense, Jan. 1990.
+\bibitem{slj} Stevens, B. L., Lewis, F. L., and Johnson, E. N., \emph{Aircraft Control and Simulation: Dynamics, Controls Design, and Autonomous Systems}, 3rd ed., John Wiley \& Sons, Hoboken, NJ, 2016.
+\bibitem{lec5} ``Lecture 5 -- Linearization of Equations of Motion,'' UUM 523E lecture notes, Istanbul Technical University, Fall 2026--2027.
+\bibitem{lec6} ``Lecture 6 -- Longitudinal and Lateral-Directional Dynamics,'' UUM 523E lecture notes, Istanbul Technical University, Fall 2026--2027.
+\bibitem{weissman} Weissman, R., ``Status of Design Criteria for Predicting Departure Characteristics and Spin Susceptibility,'' \emph{Journal of Aircraft}, Vol. 12, No. 12, 1975, pp. 989--993.
+\end{thebibliography}
+
+\end{document}

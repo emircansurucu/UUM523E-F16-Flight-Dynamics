@@ -1,9 +1,39 @@
-# HW-1: F-16 Plant Modeli ve Aerodinamik Katsayılar
+# F-16 Uçuş Dinamiği: Model, Trim, Doğrusallaştırma ve Uçuş Nitelikleri
 
 UUM523E Advanced Flight Dynamics, İTÜ, Güz 2026 — Grup 2
 Dilan Gelturan, Emirhan Oskay, Emircan Sürücü, Berat Alku
 
-HW-2 (trim ve doğrusallaştırma) en sondaki [HW-2](#hw-2-trim-ve-doğrusallaştırma) bölümünde. Midterm Project ayrı dosyada: [README_Midterm.md](README_Midterm.md).
+Bir F-16'nın doğrusal olmayan Simulink modeli kuruldu, trim edilip doğrusallaştırıldı, dinamik modları incelendi ve uçuş nitelikleri standartlara göre değerlendirildi. Her aşama bir öncekinin üzerine kuruludur.
+
+| Aşama | Çalıştırılacak betik | Açıklama |
+|---|---|---|
+| HW-1: Simulink modeli | `run_HW1` | Bu dosya, [HW-1](#hw-1-f-16-plant-modeli-ve-aerodinamik-katsayılar) |
+| HW-2: Trim ve doğrusallaştırma | `run_HW2` | Bu dosya, [HW-2](#hw-2-trim-ve-doğrusallaştırma) |
+| Midterm: Benzetim, türevler, modlar | `run_MT` | [docs/README_Midterm.md](docs/README_Midterm.md) |
+| Final: Uçuş ve idare nitelikleri | `run_FP` | [docs/README_Final_TR.md](docs/README_Final_TR.md) (ayrıntılı, Türkçe), [docs/README_Final.md](docs/README_Final.md) (kısa, İngilizce, teslim edilen) |
+
+Formüller [docs/FORMULLER.md](docs/FORMULLER.md), ders ve proje planı [docs/PROJECT.md](docs/PROJECT.md) dosyasında.
+
+## Depo düzeni
+
+Her ödev kök klasördeki kendi `run_*.m` betiğiyle çalışır; betik gereken klasörleri MATLAB yoluna kendisi ekler.
+
+| Yer | İçerik |
+|---|---|
+| `run_HW1.m`, `run_HW2.m`, `run_MT.m`, `run_FP.m` | Ödevlerin ve projelerin ana betikleri |
+| `model/` | Simulink modeli (`F16_6DOF.slx`, R2023a) ve R2024b kopyası |
+| `lib/` | Ortak fonksiyonlar: veri yükleme, trim, doğrusallaştırma, benzetim |
+| `fp4/` | Final projesinin betikleri ([README_Final_TR.md](docs/README_Final_TR.md)) |
+| `data/` | Dersin aerodinamik ve motor verisi |
+| `results/` | Betiklerin yazdığı `.mat` dosyaları |
+| `figures/` | Betiklerin yazdığı bütün şekiller: HW-1 (`P1_`, `P2a_`, `P2b_`), HW-2 (`HW2_`), Midterm (`MT_`), Final (`FP4_`) |
+| `reports/` | Raporlar: `final/`, `final_tr/`, `midterm/`, `midterm_tr/` (`_tr`: Türkçe kopya). Kullandıkları şekiller kendi `figures/` klasörlerinde; `final_tr`, `final` ile aynı şekilleri kullanır |
+| `presentation/` | Final sunumu (`FP_...`; EN teslim edilecek, TR okuma için) ve midterm sunumu (sunulan V3) |
+| `tests/` | HW-1 Tablo 1 ve Tablo 2 kontrolleri |
+| `docs/` | Diğer README'ler, formüller, proje notları, ödev metinleri (`homework/`) |
+| `reference/` | NASA raporları, standartlar, karşılaştırma modeli |
+
+# HW-1: F-16 Plant Modeli ve Aerodinamik Katsayılar
 
 ## Genel tanım
 
@@ -17,23 +47,23 @@ Aerodinamik model ve motor modeli NASA TP-1538'e (Nguyen vd., 1979) dayanıyor. 
 
 | Dosya / klasör | İçerik |
 |---|---|
-| `HW1_Report_Group2_eng.pdf` | Rapor (depoda `homework/` klasöründe) |
-| `F16_6DOF.slx` | Simulink plant modeli, **R2023a** formatında kayıtlı. Kökte 6 alt sistem ve LEF tarifesi var. `F16_6DOF_R2024b.slx` aynı modelin R2024b kopyası. Her bölümün denklemi modelin içinde, ilgili blokların yanında yazılı. |
-| `init_F16.m` | Modelin kullandığı bütün veri, sabit ve başlangıç koşullarını MATLAB çalışma alanına yükler. Model bu değişkenler olmadan çalışmaz. |
+| `HW1_Report_Group2_eng.pdf` | Rapor (depoda `docs/homework/` klasöründe) |
+| `model/F16_6DOF.slx` | Simulink plant modeli, **R2023a** formatında kayıtlı. Kökte 6 alt sistem ve LEF tarifesi var. `F16_6DOF_R2024b.slx` aynı modelin R2024b kopyası. Her bölümün denklemi modelin içinde, ilgili blokların yanında yazılı. |
+| `lib/init_F16.m` | Modelin kullandığı bütün veri, sabit ve başlangıç koşullarını MATLAB çalışma alanına yükler. Model bu değişkenler olmadan çalışmaz. |
 | `run_HW1.m` | Ödevin bütün sonuçlarını üretir: Tablo 1, Tablo 2, sonuç dosyası, Problem 2 grafikleri ve tam model simülasyonu. |
-| `test_aero_table1.m` | Aerodynamics alt sistemini Tablo 1'in 10 durumunda çalıştırır ve sonuçları referans değerlerle karşılaştırır. |
-| `test_thrust_table2.m` | Propulsion alt sistemini Tablo 2'nin 5 durumunda çalıştırır ve sonuçları referans değerlerle karşılaştırır. |
-| `HW1_Group2.mat` | Sonuç dosyası. Yalnızca `AeroResults` (10×12) ve `ThrustResults` (5×1) değişkenlerini içerir. |
+| `tests/test_aero_table1.m` | Aerodynamics alt sistemini Tablo 1'in 10 durumunda çalıştırır ve sonuçları referans değerlerle karşılaştırır. |
+| `tests/test_thrust_table2.m` | Propulsion alt sistemini Tablo 2'nin 5 durumunda çalıştırır ve sonuçları referans değerlerle karşılaştırır. |
+| `results/HW1_Group2.mat` | Sonuç dosyası. Yalnızca `AeroResults` (10×12) ve `ThrustResults` (5×1) değişkenlerini içerir. |
 | `figures/` | Grafikler: `P2a_CL_CD.png`, `P2b_Cm.png`, `P2b_Cm_alpha.png`, `P1_FullModel.png` |
 | `data/` | Dersin orijinal veri dosyaları. Hiç değiştirilmedi; gerekli düzeltmeler yalnızca bellekte yapılıyor. |
 
-GitHub deposunda ayrıca kaynak PDF'ler (`Resources/`) ve karşılaştırma için kullanılan açık kaynaklı bir F-16 modeli (`reference/`) bulunuyor. Bunlar teslim paketine dahil değil ve kodun çalışması için gerekmiyor.
+GitHub deposunda ayrıca kaynak PDF'ler ve karşılaştırma için kullanılan açık kaynaklı bir F-16 modeli (`reference/`) bulunuyor. Bunlar teslim paketine dahil değil ve kodun çalışması için gerekmiyor.
 
 ## Çalıştırma
 
 Gereksinim: MATLAB ve Simulink, R2023a veya daha yeni bir sürüm. Başka bir toolbox gerekmiyor.
 
-1. MATLAB'da bu klasörü açın (Current Folder).
+1. MATLAB'da depo kök klasörünü açın (Current Folder).
 2. Komut penceresine `run_HW1` yazın.
 
 Script sırasıyla şunları yapar:
@@ -508,23 +538,23 @@ HW-2'de HW-1 modeli trim edildi ve doğrusallaştırıldı. Bunun için yeni bir
 
 | Dosya / klasör | İçerik |
 |---|---|
-| `F16_6DOF.slx` | HW-1 Simulink modeli (R2023a), geri bildirim sonrası düzeltilmiş hâli. Trim ve doğrusallaştırma sırasında değiştirilmiyor. |
-| `init_F16.m` | HW-1'deki gibi bütün veri ve sabitleri yükler. |
+| `model/F16_6DOF.slx` | HW-1 Simulink modeli (R2023a), geri bildirim sonrası düzeltilmiş hâli. Trim ve doğrusallaştırma sırasında değiştirilmiyor. |
+| `lib/init_F16.m` | HW-1'deki gibi bütün veri ve sabitleri yükler. |
 | `run_HW2.m` | Ödevin bütün sonuçlarını üretir: 6 trim durumu, 3 noktada gövde ve rüzgâr ekseni modelleri, sonuç dosyası, trim artıkları ve doğrusal/doğrusal olmayan karşılaştırma grafikleri. |
-| `trim_F16.m` | `fmincon` (SQP) ile trim. Düz uçuş ve kararlı dönüş; γ, β, φ ve n_z isteğe bağlı verilir. |
-| `linearize_F16.m` | Merkezi farkla sayısal doğrusallaştırma; `'body'` [u w q θ v p r φ] ya da `'wind'` [V_T α q θ β p r φ]; δlef `'tarife'` (tarifeyi izler) ya da `'sabit'` (trimde tutulur). |
-| `lefTarife.m` | Kararlı hâl LEF tarifesi; trim ve doğrusallaştırma aynı formülü kullanır. |
-| `sim_F16.m` | Modeli trim noktasından başlatıp benzetir (HW-2 karşılaştırması ve Midterm Problem 1). |
-| `f16_eval.m` | Verilen durum ve kumandalardan modelin durum vektörünü kurar ve türevleri modelden okur. |
-| `f16_modelInit.m` | Modeli verilen ağırlık merkezi için derler ve durumların vektördeki yerini çıkarır. |
-| `HW2_Group2.mat` | Sonuç dosyası. Yalnızca `TrimResults` (6×15), `A_Body`, `A_Wind` (8×8×3), `B_Body`, `B_Wind` (8×4×3) değişkenlerini içerir. |
+| `lib/trim_F16.m` | `fmincon` (SQP) ile trim. Düz uçuş ve kararlı dönüş; γ, β, φ ve n_z isteğe bağlı verilir. |
+| `lib/linearize_F16.m` | Merkezi farkla sayısal doğrusallaştırma; `'body'` [u w q θ v p r φ] ya da `'wind'` [V_T α q θ β p r φ]; δlef `'tarife'` (tarifeyi izler) ya da `'sabit'` (trimde tutulur). |
+| `lib/lefTarife.m` | Kararlı hâl LEF tarifesi; trim ve doğrusallaştırma aynı formülü kullanır. |
+| `lib/sim_F16.m` | Modeli trim noktasından başlatıp benzetir (HW-2 karşılaştırması ve Midterm Problem 1). |
+| `lib/f16_eval.m` | Verilen durum ve kumandalardan modelin durum vektörünü kurar ve türevleri modelden okur. |
+| `lib/f16_modelInit.m` | Modeli verilen ağırlık merkezi için derler ve durumların vektördeki yerini çıkarır. |
+| `results/HW2_Group2.mat` | Sonuç dosyası. Yalnızca `TrimResults` (6×15), `A_Body`, `A_Wind` (8×8×3), `B_Body`, `B_Wind` (8×4×3) değişkenlerini içerir. |
 | `figures/` | `HW2_LinVsNonlin_i.png`, `HW2_LinVsNonlin_iii.png` |
 
 ### Çalıştırma
 
 Gereksinim: MATLAB ve Simulink R2023a veya daha yeni bir sürüm, ayrıca `fmincon` için Optimization Toolbox.
 
-1. MATLAB'da bu klasörü açın (Current Folder).
+1. MATLAB'da depo kök klasörünü açın (Current Folder).
 2. Komut penceresine `run_HW2` yazın.
 
 Script sırasıyla şunları yapar:
@@ -619,7 +649,7 @@ LEF tarifesinin etkisi: flap α arttıkça burun aşağı moment ekler, q̇/α t
 
 ## Midterm Project
 
-Dosyalar, çalıştırma, sonuç dosyası ve sonuçların özeti için bkz. [README_Midterm.md](README_Midterm.md).
+Dosyalar, çalıştırma, sonuç dosyası ve sonuçların özeti için bkz. [README_Midterm.md](docs/README_Midterm.md).
 
 ## Kaynaklar
 
@@ -627,3 +657,7 @@ Dosyalar, çalıştırma, sonuç dosyası ve sonuçların özeti için bkz. [REA
 - B. L. Stevens, F. L. Lewis, E. N. Johnson, *Aircraft Control and Simulation: Dynamics, Controls Design, and Autonomous Systems*, 3. baskı, Wiley, 2016.
 
 Depodaki `reference/bhattacharya-f16/` karşılaştırma modeli © 2023 Raktim Bhattacharya, MIT Lisansı.
+
+## Final Project
+
+F-16'nın uçuş niteliklerinin MIL-F-8785C ve CS-25'e göre değerlendirilmesi: bkz. [README_Final_TR.md](docs/README_Final_TR.md) (Türkçe, ayrıntılı) ve [README_Final.md](docs/README_Final.md) (İngilizce, kısa).

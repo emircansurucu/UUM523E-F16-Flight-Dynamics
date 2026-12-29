@@ -1,0 +1,22 @@
+% Turkce ceviri: tables/trim.tex
+\begin{table}[hbt!]
+\caption{\label{tab:trim} Uçuş koşulları, trim çözümleri ve trim kontrolleri ($x_{cg}=0.25\bar c$, temiz, kanatlar yatay, $\gamma=0$)}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccccc}
+\toprule
+ID & $h$ [ft] & $M$ & $V_T$ [m/s] & $\bar q$ [kPa] & $\alpha$ [deg] & $\delta_T$ [\%] & $\delta_h$ [deg] & $\delta_{lef}$ [deg] & $|\dot V_T|$ [m/s$^2$] & $r_\omega$ & $|\Delta\alpha|_{10\,\mathrm{s}}$ [deg] \\
+\midrule
+FC1 & 5\,000 & 0.35 & 117.0 & 7.23 & 6.20 & 15.5 & $-5.01$ & 9.23 & $1.7\times10^{-9}$ & $5.7\times10^{-8}$ & $1.0\times10^{-6}$ \\
+FC2 & 5\,000 & 0.50 & 167.2 & 14.76 & 2.33 & 19.2 & $-2.73$ & 3.08 & $7.2\times10^{-8}$ & $1.1\times10^{-7}$ & $1.8\times10^{-6}$ \\
+FC3 & 5\,000 & 0.60 & 200.6 & 21.26 & 1.12 & 24.6 & $-2.05$ & 0.72 & $4.5\times10^{-8}$ & $1.7\times10^{-7}$ & $2.4\times10^{-6}$ \\
+FC4 & 20\,000 & 0.35 & 110.4 & 3.99 & 11.76 & 32.7 & $-7.60$ & 16.90 & $2.4\times10^{-8}$ & $2.9\times10^{-8}$ & $1.9\times10^{-6}$ \\
+FC5 & 20\,000 & 0.50 & 157.8 & 8.14 & 5.34 & 25.3 & $-4.38$ & 7.24 & $2.8\times10^{-8}$ & $7.9\times10^{-8}$ & $1.5\times10^{-6}$ \\
+FC6 & 20\,000 & 0.60 & 189.3 & 11.72 & 3.26 & 26.4 & $-3.14$ & 3.66 & $9.3\times10^{-8}$ & $9.8\times10^{-8}$ & $1.9\times10^{-6}$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $r_\omega$: trimde $\dot\alpha,\dot\beta,\dot\phi,\dot\theta,\dot\psi$ [rad/s] ve $\dot p,\dot q,\dot r$ [rad/s$^2$] için en büyük artık. $|\Delta\alpha|_{10\,\mathrm{s}}$: kumandalar trimde tutularak yapılan 10 s'lik doğrusal olmayan benzetimde $\alpha$'nın en büyük değişimi. Tablo~\ref{tab:criteria}'deki M1--M8 ve C1--C5 ölçütlerinin hepsi her noktada değerlendirilir.}
+\end{table}
